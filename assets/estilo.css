@@ -83,6 +83,8 @@ a{color:var(--micgd)}
 .tarjeta b{display:block;font-size:20px;font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif}
 .pie{margin-top:36px;padding-top:12px;border-top:1px solid var(--linea);font-size:13px;color:var(--suave)}
 .firma a{font-weight:700}
+.presenta{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:15px;margin:0 0 12px;padding:8px 12px;background:#f4f5f7;border-radius:6px}
+.presenta a{font-weight:700}
 .descarga{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-weight:600}
 @media (max-width:640px){.leyenda,.tarjetas{grid-template-columns:1fr}body{font-size:16px}
   .barra .ruta{order:-1;width:100%}

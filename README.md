@@ -11,7 +11,8 @@ Cada unidad es una página web con:
 
 - recuadros de ideas clave, conceptos, datos, casos, errores frecuentes y preguntas del examen;
 - un código por recuadro (por ejemplo `PAV-6.3`) que sirve de enlace directo;
-- enlaces a otras unidades y a las fuentes de internet recomendadas en clase.
+- enlaces a otras unidades y a las fuentes de internet recomendadas en clase;
+- la presentación en PDF de la sesión (carpeta [`presentaciones/`](presentaciones/)).
 
 La página de entrada es [`index.html`](index.html). El sitio es HTML estático, sin dependencias, preparado para GitHub Pages.
 
