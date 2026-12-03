@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si utiliza estos apuntes, cítelos así."
+title: "Apuntes de clase: Patrimonio Audiovisual y Metodología de la Investigación en Comunicación y Gestión Documental. Curso 2026-27"
+type: dataset
+authors:
+  - family-names: "Castro-Castro"
+    given-names: "Carlos"
+    affiliation: "Departamento de Información y Documentación, Universidad de Granada"
+    website: "https://www.ugr.es/~ccastro/"
+date-released: 2026-12-04
+version: "2026-27"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - patrimonio audiovisual
+  - metodología de la investigación
+  - documentación
+  - comunicación audiovisual
+  - Universidad de Granada

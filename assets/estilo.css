@@ -1,0 +1,90 @@
+
+
+:root{
+  --tinta:#1d2430; --suave:#5b6573; --linea:#d9dee5;
+  --pav:#8a3b12; --pav-f:#fbf1ea; --micgd:#1f4e79; --micgd-f:#eaf1f8;
+  --clave:#1f4e79; --clave-f:#eaf1f8; --concepto:#2e6b3a; --concepto-f:#ecf5ee;
+  --dato:#8a6d00; --dato-f:#fdf6dc; --caso:#4a4a4a; --caso-f:#f2f2f2;
+  --error:#a32020; --error-f:#fbecec; --examen:#5b2c83; --examen-f:#f3ecf9;
+}
+*{box-sizing:border-box}
+body{font-family:"Source Serif 4","Source Serif Pro",Georgia,"DejaVu Serif",serif;color:var(--tinta);font-size:10.6pt;line-height:1.5;margin:0;max-width:820px;margin:auto;padding:24px}
+@media print{body{padding:0;max-width:none}}
+h1,h2,h3,h4,.sans{font-family:"Source Sans 3","Source Sans Pro","Open Sans","DejaVu Sans",Arial,sans-serif}
+h1{font-size:21pt;line-height:1.15;margin:0 0 6px}
+h2{font-size:15pt;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--tinta)}
+h3{font-size:12pt;margin:20px 0 6px}
+h4{font-size:10.5pt;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
+p{margin:0 0 8px}
+.portada{border-left:6px solid var(--tinta);padding:4px 0 4px 16px;margin-bottom:18px}
+.sub{color:var(--suave);font-size:11pt}
+.nota{font-size:9.5pt;color:var(--suave)}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:8px 0 12px}
+th,td{border:1px solid var(--linea);padding:4px 6px;vertical-align:top;text-align:left}
+th{background:#f3f5f8;font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-weight:600}
+td.c{text-align:center;white-space:nowrap}
+.pend{color:var(--error);font-weight:600}
+.salto{break-before:page}
+/* --- unidad de muestra --- */
+.unidad{border:1px solid var(--linea);border-radius:6px;padding:0 18px 14px;margin:14px 0 24px}
+.cab{margin:0 -18px 12px;padding:12px 18px;color:#fff;border-radius:6px 6px 0 0}
+.cab.pav{background:var(--pav)} .cab.micgd{background:var(--micgd)}
+.cab .eti{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:9pt;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.cab .tit{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:17pt;font-weight:700;line-height:1.2;margin:2px 0}
+.cab .meta{font-size:9pt;opacity:.9}
+.linea{font-size:12pt;font-style:italic;border-left:4px solid var(--linea);padding:4px 0 4px 12px;margin:6px 0 12px}
+.box{border-left:5px solid;border-radius:4px;padding:8px 12px 6px;margin:10px 0 12px;break-inside:avoid}
+.box .bt{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:8.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.box .id{float:right;font-weight:400;opacity:.6;letter-spacing:0}
+.box p:last-child,.box ul:last-child{margin-bottom:2px}
+.box ul{margin:2px 0 4px 18px;padding:0}
+.clave{border-color:var(--clave);background:var(--clave-f)} .clave .bt{color:var(--clave)}
+.concepto{border-color:var(--concepto);background:var(--concepto-f)} .concepto .bt{color:var(--concepto)}
+.dato{border-color:var(--dato);background:var(--dato-f)} .dato .bt{color:var(--dato)}
+.caso{border-color:var(--caso);background:var(--caso-f)} .caso .bt{color:var(--caso)}
+.error{border-color:var(--error);background:var(--error-f)} .error .bt{color:var(--error)}
+.examen{border-color:var(--examen);background:var(--examen-f)} .examen .bt{color:var(--examen)}
+.sup td:first-child{width:38%;font-style:italic}
+.ideas{columns:2;column-gap:22px;font-size:9.6pt;margin:4px 0 0;padding-left:18px}
+.ideas li{break-inside:avoid;margin-bottom:4px}
+.leyenda{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.leyenda .box{margin:0}
+.crono td:first-child{white-space:nowrap;font-weight:600;width:64px}
+.chip{display:inline-block;font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:8.4pt;border:1px solid currentColor;border-radius:9px;padding:0 6px;margin:0 2px}
+.chip.pav{color:var(--pav)} .chip.micgd{color:var(--micgd)}
+ol.dec li{margin-bottom:6px}
+
+body{max-width:860px;margin:0 auto;padding:0 18px 40px;font-size:17px;line-height:1.6}
+a{color:var(--micgd)}
+.pav-sitio a{color:var(--pav)}
+.barra{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;
+  font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:14px;padding:12px 0;
+  border-bottom:1px solid var(--linea);margin-bottom:18px}
+.barra.abajo{border-top:1px solid var(--linea);border-bottom:none;margin:28px 0 0}
+.barra a{text-decoration:none;font-weight:600}
+.barra .ruta{color:var(--suave)}
+.unidad{border:none;padding:0;margin:0}
+.unidad .cab{margin:0 0 14px;border-radius:6px}
+.box{scroll-margin-top:16px}
+.box:target{outline:3px solid var(--examen);outline-offset:2px}
+.box .id a,.examen a{font-weight:600}
+.enlaces{padding-left:20px}.enlaces li{margin-bottom:8px}
+.enlaces a{font-weight:700}
+.enlaces .url{font-family:"DejaVu Sans Mono",monospace;font-size:13px;color:var(--suave)}
+.indice{width:100%;border-collapse:collapse}
+.indice td{vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--linea)}
+.indice td:first-child{white-space:nowrap;width:84px;font-weight:600}
+.indice .bloque td{font-weight:700;padding-top:18px;border-bottom:2px solid var(--tinta);
+  font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif}
+.indice a{text-decoration:none;font-weight:600}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.tarjeta{display:block;padding:18px;border-radius:8px;color:#fff!important;text-decoration:none}
+.tarjeta.pav{background:var(--pav)}.tarjeta.micgd{background:var(--micgd)}
+.tarjeta b{display:block;font-size:20px;font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif}
+.pie{margin-top:36px;padding-top:12px;border-top:1px solid var(--linea);font-size:13px;color:var(--suave)}
+.firma a{font-weight:700}
+.descarga{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-weight:600}
+@media (max-width:640px){.leyenda,.tarjetas{grid-template-columns:1fr}body{font-size:16px}
+  .barra .ruta{order:-1;width:100%}
+  table{display:block;overflow-x:auto}}
+@media print{.barra,.pie{display:none}}
