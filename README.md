@@ -21,7 +21,7 @@ La página de entrada es [`index.html`](index.html). El sitio es HTML estático,
 
 ## Licencia
 
-© 2026 Carlos Castro-Castro. Contenido bajo licencia [Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Véase [`LICENSE`](LICENSE).
+© 2026 Carlos Castro-Castro. Contenido bajo licencia [Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). El texto legal completo y oficial está en [`LICENSE`](LICENSE).
 
 Puede copiar, redistribuir y adaptar este material con tres condiciones:
 
