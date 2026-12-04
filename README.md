@@ -27,6 +27,8 @@ El sitio es HTML estático, sin dependencias, cookies ni herramientas de seguimi
 
 **La herramienta de autoevaluación.** La herramienta de autoevaluación se ha programado con asistencia de IA generativa siguiendo el diseño del profesor: grabar la respuesta sin mirar los apuntes, escucharla y valorarla con los criterios de la prueba, y repetirla para comparar el progreso. Sus contenidos proceden de los apuntes y de la relación de preguntas. La herramienta no usa inteligencia artificial mientras funciona: no transcribe ni evalúa las respuestas, y las grabaciones se quedan en el dispositivo de quien la usa.
 
+**Las ilustraciones.** Las ilustraciones que encabezan las unidades de los apuntes se han generado con inteligencia artificial (Gemini, de Google) a partir de las indicaciones del profesor, que las ha seleccionado. Son recreaciones visuales de los temas de cada unidad, no imágenes de archivo ni documentos históricos, y así se indica al pie de cada una.
+
 **Autoría y responsabilidad.** El autor asume la autoría y la responsabilidad de todo el contenido, incluidos sus posibles errores. En la elaboración de estos materiales no se han introducido en la herramienta de IA datos personales de estudiantes ni de terceros. Esta declaración sigue las [*Recomendaciones para el uso de la inteligencia artificial en la Universidad de Granada*](https://ceprud.ugr.es/sites/centros/ceprud/public/ficheros/Recomendaciones_IA_en_UGR.pdf) (informadas en Consejo de Gobierno el 13 de diciembre de 2024), que piden informar del uso de la IA generativa y asumir la autoría de lo elaborado con ella. Es también lo que se pide al estudiantado en las prácticas: la IA puede proponer; la decisión y la firma son de quien firma.
 
 Véase también [la declaración en la web](ia.html).

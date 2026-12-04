@@ -92,6 +92,8 @@ a{color:var(--micgd)}
 .doc-examen th,.doc-examen td{border:1px solid var(--linea);padding:6px 9px;text-align:left;vertical-align:top}
 .doc-examen th{background:#f4f5f7}
 .doc-examen .firma{text-align:right;margin-top:22px}
+.ilustra{margin:0 0 14px}.ilustra img{display:block;width:100%;height:auto;border-radius:6px}
+.ilustra figcaption{font-family:"Source Sans 3","DejaVu Sans",Arial,sans-serif;font-size:13px;color:var(--suave);margin-top:4px}
 .nota-ia{font-size:15px;background:#f4f5f7;border-radius:6px;padding:10px 14px;margin-top:24px}
 @media (max-width:640px){.leyenda,.tarjetas{grid-template-columns:1fr}body{font-size:16px}
   .barra .ruta{order:-1;width:100%}
