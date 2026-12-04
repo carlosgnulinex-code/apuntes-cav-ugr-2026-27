@@ -182,7 +182,7 @@ function nivel(r,c){const v=(r.ev||{})[c];const t=NIV.find(x=>x[0]===v);return `
 function tablaGrab(n,L){if(!L.length)return '<p class="muted">No hay grabaciones guardadas en este dispositivo.</p>';
   return `<table class="prog"><tr><th>Grabación</th><th>Duración</th><th title="Concepto">Con.</th><th title="Caso o ejemplo">Caso</th><th title="Madurez">Mad.</th><th title="Expresión">Exp.</th><th></th></tr>`+
   L.map(r=>`<tr><td><b>${r.ciega?'A ciegas':'Repaso'}</b><br><span class="muted">${fecha(r.fecha)}</span></td><td>${mmss(r.dur)}</td>${CRIT.map(c=>`<td>${nivel(r,c[0])}</td>`).join('')}
-   <td><span class="row" style="gap:4px;justify-content:flex-end"><button class="mini" data-oir="${r.id}" title="Escuchar y valorar">▶</button><button class="mini" data-bajar="${r.id}" title="Descargar">⬇</button><button class="mini" data-borrar="${r.id}" title="Borrar">🗑</button></span></td></tr>`).join('')+
+   <td><span class="row" style="gap:4px;justify-content:flex-end"><button class="mini" data-oir="${r.id}" title="Escuchar">▶</button><button class="mini" data-bajar="${r.id}" title="Descargar">⬇</button><button class="mini" data-borrar="${r.id}" title="Borrar">🗑</button></span></td></tr>`).join('')+
   `</table><p class="muted" style="margin:6px 0 0">NA: no alcanza · P: parcial · L: logrado · E: excelente. Se conservan la grabación a ciegas y las tres últimas.</p>`}
 let rec={mr:null,h:null};
 async function grabar(n){const err=m=>{const e=$('#micerr');if(e)e.textContent=m};
@@ -209,6 +209,7 @@ function vGrabando(n){const q=D.q[n-1];
   rec.h=setInterval(()=>{const s=(Date.now()-rec.t0)/1000,r=$('#reloj'),b=$('#ref3');if(!r)return;r.textContent=mmss(s);
     const late=s>=REF;r.classList.toggle('late',late);b.classList.toggle('late',late);b.firstChild.style.width=Math.min(100,s/REF*100)+'%';
     if(late)$('#refm').textContent='Se han superado los 3 minutos de referencia'},250)}
+const completa=r=>CRIT.every(c=>(r.ev||{})[c[0]]);
 async function vEscucha(a){const r=await leer(a.id);if(!r)return ir('ficha',a.n);const n=r.n,q=D.q[n-1];
   const url=URL.createObjectURL(r.blob);const larga=r.dur>=REF;
   const con=q.refs.filter(x=>['concepto','clave','error'].includes(D.boxes[x].tipo)),eje=q.refs.filter(x=>['caso','dato'].includes(D.boxes[x].tipo));
@@ -216,19 +217,25 @@ async function vEscucha(a){const r=await leer(a.id);if(!r)return ir('ficha',a.n)
   <div class="card"><div class="muted">Pregunta ${n} · ${r.ciega?'grabación a ciegas':'grabación de repaso'} · ${fecha(r.fecha)}</div><div class="enun">${esc(q.q)}</div>
   <p style="margin:4px 0"><b>Tiempo empleado: ${mmss(r.dur)}</b> <span class="muted">(referencia: unos 3 minutos${larga?'; se ha superado':''})</span></p>
   <audio controls preload="metadata" src="${url}" id="audio"></audio></div>
-  <div id="guia">${r.ev&&Object.keys(r.ev).length?'':'<div class="aviso">La guía de autoevaluación se muestra al empezar a escuchar la grabación.</div>'}</div>`;
+  <div id="guia">${completa(r)?'':'<div class="aviso">Al empezar a escuchar la grabación aparecen lo que la respuesta debería contener y la autoevaluación.</div>'}</div>`;
+  const botones=`<div class="row" style="margin:14px 0"><button class="btn" data-grabar="${n}">🎙 Grabar de nuevo (repaso)</button><button class="btn sec" data-q="${n}">Ver la ficha y el progreso</button></div><p class="muted" id="micerr"></p>`;
+  if(completa(r)){
+    $('#guia').innerHTML=`<h3>Autoevaluación de esta grabación</h3><div class="card">${CRIT.map(([c,t])=>{const l=NIV.find(x=>x[0]===r.ev[c]);
+      return `<div class="crit"><b>${t}</b><div class="chips"><span class="chip on">${l?l[1]:'Sin valorar'}</span></div></div>`}).join('')}
+      <p class="muted" style="margin:8px 0 0">Esta grabación ya está valorada. Para comparar, se puede grabar de nuevo.</p></div>`+botones;
+  }else{
   const guia=()=>{if($('#guia').dataset.ok)return;$('#guia').dataset.ok=1;
-    $('#guia').innerHTML=`<h3>Autoevaluación</h3><div class="card">${CRIT.map(([c,t,d])=>`<div class="crit"><b>${t}</b><div class="muted">${d}</div>
-      <div class="chips">${NIV.map(([v,l])=>`<button class="chip ${(r.ev||{})[c]===v?'on':''}" data-ev="${c}" data-nv="${v}">${l}</button>`).join('')}</div></div>`).join('')}
-      <p class="muted" style="margin:8px 0 0">La valoración se guarda al marcarla. No es una nota: sirve para saber qué falta.</p></div>
-      <h3>Lo que la respuesta debería contener</h3>`+
+    $('#guia').innerHTML=`<h3>1. Lo que la respuesta debería contener</h3><p class="muted" style="margin:0 0 8px">Mientras se escucha la grabación, compárela con estos contenidos.</p>`+
       (q.tips.length?`<div class="tip"><b>Cómo plantearla:</b> ${q.tips.map(esc).join(' ')}</div>`:'')+
       (con.length?`<h3>Conceptos e ideas clave</h3>`+con.map(x=>boxHTML(x)).join(''):'')+(eje.length?`<h3>Ejemplos, casos y datos</h3>`+eje.map(x=>boxHTML(x)).join(''):'')+
-      `<div class="row" style="margin:14px 0"><button class="btn" data-grabar="${n}">🎙 Grabar de nuevo (repaso)</button><button class="btn sec" data-q="${n}">Ver la ficha y el progreso</button></div><p class="muted" id="micerr"></p>`;
+      `<h3>2. Autoevaluación</h3><p class="muted" style="margin:0 0 8px">A la vista de esos contenidos y de lo que se oye en la grabación, valore cada aspecto.</p><div class="card" id="crits">${CRIT.map(([c,t,d])=>`<div class="crit"><b>${t}</b><div class="muted">${d}</div>
+      <div class="chips">${NIV.map(([v,l])=>`<button class="chip ${(r.ev||{})[c]===v?'on':''}" data-ev="${c}" data-nv="${v}">${l}</button>`).join('')}</div></div>`).join('')}
+      <p class="muted" style="margin:8px 0 0">La valoración se guarda al marcarla. No es una nota: sirve para saber qué falta.</p></div>`+botones;
     $('#guia').onclick=async e=>{const b=e.target.closest('[data-ev]');if(!b)return;e.stopPropagation();r.ev=r.ev||{};const c=b.dataset.ev,v=b.dataset.nv;
       r.ev[c]=r.ev[c]===v?undefined:v;if(!r.ev[c])delete r.ev[c];await poner(r);
       b.parentNode.querySelectorAll('[data-ev]').forEach(x=>x.classList.toggle('on',r.ev[c]===x.dataset.nv))}};
   if(r.ev&&Object.keys(r.ev).length)guia();else $('#audio').addEventListener('play',guia,{once:true});
+  }
   $('#main').dataset.n=n;$('#main').insertAdjacentHTML('beforeend',pie())}
 async function bajar(id){const r=await leer(id);if(!r)return;const ext=/mp4/.test(r.blob.type)?'m4a':/ogg/.test(r.blob.type)?'ogg':'webm';
   const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=`${r.asig}_pregunta${r.n}_${r.ciega?'a-ciegas':'repaso'}_${new Date(r.fecha).toISOString().slice(0,16).replace(/[T:]/g,'-')}.${ext}`;
@@ -239,9 +246,9 @@ function vAyuda(){$('#main').innerHTML=`<h2>Cómo funciona la autoevaluación</h
 <p>Al abrir una pregunta por primera vez solo se ve el enunciado. Se pulsa «Grabar a ciegas» y se responde en voz alta sin mirar los apuntes ni ninguna otra ayuda. El reloj cuenta hacia arriba y marca como referencia unos 3 minutos por respuesta, pero no corta la grabación. Al terminar se ve el tiempo real empleado.</p>
 <p class="muted">Nadie comprueba que la primera grabación se haga a ciegas: solo tiene sentido si de verdad se hace sin mirar.</p>
 <h3>2. Escucharse y valorarse</h3>
-<p>Al escuchar la grabación aparecen las cuatro preguntas de la autoevaluación y, junto a ellas, lo que la respuesta debería contener según los apuntes. Cada pregunta se valora en cuatro niveles: <i>no alcanza</i>, <i>parcial</i>, <i>logrado</i> y <i>excelente</i>.</p>
+<p>Al empezar a escuchar la grabación aparece primero lo que la respuesta debería contener según los apuntes y, a continuación, las cuatro preguntas de la autoevaluación. Así se valora la propia respuesta a la vista de esos contenidos y de lo que se oye. Cada pregunta se valora en cuatro niveles: <i>no alcanza</i>, <i>parcial</i>, <i>logrado</i> y <i>excelente</i>.</p>
 <div class="card">${CRIT.map(([c,t,d])=>`<p style="margin:6px 0"><b>${t}</b> <span class="muted">${d}</span></p>`).join('')}</div>
-<p>La autoevaluación no es una nota: sirve para saber qué falta. La calificación la pone el profesor en el examen.</p>
+<p>La autoevaluación no es una nota: sirve para saber qué falta. La calificación la pone el profesor en el examen. Cuando una grabación tiene valorados los cuatro aspectos, al volver a escucharla solo se muestran los resultados; para mejorar, se graba de nuevo.</p>
 <h3>3. Repetir y comparar</h3>
 <p>Después de la primera grabación, la ficha de la pregunta muestra los apuntes y se puede grabar de nuevo cuantas veces se quiera: son grabaciones de repaso. Se conservan la grabación a ciegas y las tres últimas, con su duración y su valoración, para comparar el progreso.</p>
 <h3>Las grabaciones no salen de este dispositivo</h3>
