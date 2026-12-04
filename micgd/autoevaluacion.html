@@ -254,10 +254,20 @@ function vAyuda(){$('#main').innerHTML=`<h2>Cómo funciona la autoevaluación</h
 <h3>4. Exigirse: la mejor crítica es la autocrítica</h3>
 <p>Karl Popper lo resumió en uno de sus principios: la autocrítica es la mejor crítica, pero la crítica de los demás es una necesidad. Esta herramienta pide lo primero: valorarse con exigencia, sin autocomplacencia. Es fácil creer que se sabe más de lo que realmente se sabe. Por eso, cuando se dude entre dos niveles, conviene quedarse con el más bajo y comprobar en la siguiente grabación si se ha superado. La valoración no se puede cambiar después: queda como testimonio de cómo se juzgó cada uno en ese momento, y la manera de mejorarla es volver a grabar.</p>
 <p><b>La crítica de los demás.</b> Es un buen ejercicio pedir a un compañero que escuche una de sus grabaciones y la valore con las mismas cuatro preguntas, para comparar su juicio con el propio. Conviene hacerlo en persona: escuchar juntos la grabación en el propio dispositivo y comentar las valoraciones de viva voz. No se recomienda enviar grabaciones ni valoraciones por mensajería o redes sociales. La voz es un dato personal, y cuando una grabación o un juicio sobre alguien empiezan a circular, nadie controla dónde acaban ni qué uso se hace de ellos.</p>
+<h3 id="pestanas">5. Las demás pestañas: para estudiar antes y después de grabar</h3>
+<p>Además de las preguntas, la herramienta tiene cuatro pestañas para preparar el examen. Se pueden usar en cualquier momento, también antes de la primera grabación. «A ciegas» significa responder sin mirar nada <b>mientras se graba</b>, no prohibirse estudiar antes. Estudiar con estas pestañas y después grabar sin ayuda es precisamente la manera de comprobar qué se ha aprendido.</p>
+<p><b>Vocabulario.</b> Reúne los términos de la asignatura con su definición y un buscador. Cada término indica la unidad de los apuntes donde se explica y las preguntas en que se utiliza, y lleva directamente a ellas. Sirve para hablar con precisión: usar bien el vocabulario de la asignatura es parte del criterio «¿Me expreso con claridad?».</p>
+<p><b>Tarjetas.</b> Funcionan como fichas de estudio. Cada tarjeta muestra un término, un caso o una pregunta: se intenta responder mentalmente o en voz alta y después se toca la tarjeta para ver la respuesta. Hay cuatro mazos:</p>
+<ul><li><i>vocabulario</i>, para fijar los términos;</li>
+<li><i>casos</i>, que pregunta qué ilustra cada caso y para qué pregunta sirve, y entrena el criterio «¿Tengo un caso del curso o un ejemplo propio?»;</li>
+<li><i>preguntas</i>, que muestra el enunciado y, al darle la vuelta, los conceptos y casos en que se apoya la respuesta;</li>
+<li><i>preguntas sin grabar</i>, el mismo mazo limitado a las que aún no se han grabado, para saber cuáles quedan.</li></ul>
+<p>Las tarjetas se barajan cada vez, así que no se aprenden en un orden fijo.</p>
+<p><b>Relaciones.</b> Muestra cada unidad de los apuntes con sus conceptos y casos, y las preguntas que se apoyan en ella. Al final están los <i>conceptos puente</i>: los que sirven para responder a varias preguntas. Conocerlos permite relacionar unas ideas con otras y defender una postura con más fundamento, que es lo que pide el criterio «¿He relacionado ideas y defendido una postura?». Es la pestaña que mejor muestra la asignatura como un conjunto, y no como una lista de temas.</p>
+<p><b>Simulacro.</b> Reproduce la mecánica del examen. Primero se elige una pregunta (dos en la evaluación única final). Después se sortean las demás entre las restantes y se descarta una de las sorteadas. Las preguntas que resultan se pueden grabar una tras otra desde su ficha, como en la prueba. Conviene hacerlo al final de la preparación, cuando ya se han trabajado las preguntas por separado.</p>
+<p><b>Un orden posible.</b> Leer los apuntes. Fijar los términos y los casos con Vocabulario y Tarjetas. Ver con Relaciones cómo se conectan. Grabar cada pregunta a ciegas, escucharse y valorarse. Volver a las pestañas para cubrir lo que haya faltado. Grabar de nuevo. Terminar con varios simulacros.</p>
 <h3>Las grabaciones no salen de este dispositivo</h3>
 <p>Se guardan solo en este navegador. No se envían a ningún servidor y el profesor no las ve. El micrófono solo se usa mientras se graba; la primera vez el navegador pedirá permiso. Si se borran los datos del navegador o se cambia de dispositivo, las grabaciones se pierden; cada una se puede descargar para conservarla.</p>
-<h3>Las demás pestañas</h3>
-<p><b>Vocabulario</b> y <b>tarjetas</b> ayudan a fijar términos y casos; <b>relaciones</b> muestra qué conceptos sirven para varias preguntas; <b>simulacro</b> reproduce el sorteo del examen, y las preguntas que resultan se pueden grabar desde su ficha.</p>
 <button class="btn grande" data-ir="preguntas">Empezar</button>`+pie()}
 // ---------- Vocabulario
 let filtro='';
@@ -265,7 +275,7 @@ function defVoc(v){return v.box?`<div class="bx" style="padding:0">${D.boxes[v.b
 function vVocab(){const f=filtro.toLowerCase();
   const L=D.vocab.filter(v=>!f||v.t.toLowerCase().includes(f)||(v.d||D.boxes[v.box].h).toLowerCase().includes(f));
   $('#main').innerHTML=`<h2>Vocabulario</h2><input type="search" id="buscar" placeholder="Buscar un término…" value="${esc(filtro)}">
-  <p class="muted">${L.length} términos. Cada uno indica la unidad de los apuntes y las preguntas en que se utiliza.</p>`+
+  <p class="muted">${L.length} términos. Cada uno indica la unidad de los apuntes y las preguntas en que se utiliza. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p>`+
   L.map(v=>`<details class="box" style="--c:var(--${v.box?D.boxes[v.box].tipo:'concepto'})"><summary><span>${esc(v.t)}</span></summary><div class="bx">${defVoc(v)}
    <div class="ref">Unidad ${v.u}${v.box?' · '+A+'-'+v.box+' · <a href="'+enlace(v.box)+'" target="_blank" rel="noopener">ver en los apuntes</a>':''}</div>
    ${v.qs.length?`<div class="chips" style="margin-top:6px">${v.qs.map(n=>`<button class="chip" data-q="${n}">Pregunta ${n}</button>`).join('')}</div>`:''}</div></details>`).join('')+pie();
@@ -282,12 +292,12 @@ function vTarjetas(reset){
   else if(tj.modo==='casos'){const b=D.boxes[k];fr=`<b>${esc(b.t)}</b><div class="muted">¿Qué ilustra este caso y para qué pregunta sirve?</div>`;re=b.h+`<div class="chips">${(D.boxQ[k]||[]).map(n=>`<button class="chip" data-q="${n}">Pregunta ${n}</button>`).join('')}</div>`}
   else {const q=D.q[k-1];fr=`<div class="muted">Pregunta ${k}</div><b>${esc(q.q)}</b><div class="muted">Se responde en voz alta y después se comprueba.</div>`;
     re=q.refs.map(r=>`<p style="margin:4px 0">• <b>${esc(D.boxes[r].t)}</b> <span class="muted">(${TIPO[D.boxes[r].tipo]})</span></p>`).join('')+(q.tips.length?`<p class="muted">${q.tips.map(esc).join(' ')}</p>`:'')+`<button class="chip" data-q="${k}">Abrir la ficha</button>`}
-  $('#main').innerHTML=`<h2>Tarjetas</h2><div class="chips">${[['vocab','Vocabulario'],['casos','Casos'],['preguntas','Preguntas'],['repasar','Preguntas sin grabar']].map(([m,t])=>`<button class="chip ${tj.modo===m?'on':''}" data-tm="${m}">${t}</button>`).join('')}</div>
+  $('#main').innerHTML=`<h2>Tarjetas</h2><p class="muted">Se intenta responder y se toca la tarjeta para ver la respuesta. Elija un mazo. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p><div class="chips">${[['vocab','Vocabulario'],['casos','Casos'],['preguntas','Preguntas'],['repasar','Preguntas sin grabar']].map(([m,t])=>`<button class="chip ${tj.modo===m?'on':''}" data-tm="${m}">${t}</button>`).join('')}</div>
    <div class="card flash" id="flash">${fr}${tj.ver&&re?`<div class="d">${re}</div>`:(re?'<div class="muted" style="margin-top:14px">Tocar para ver la respuesta</div>':'')}</div>
    <div class="pager"><button class="btn sec" data-tn="-1">‹ Anterior</button><span class="muted" style="align-self:center">${Math.min(tj.i+1,tj.orden.length)} / ${tj.orden.length}</span><button class="btn" data-tn="1">Siguiente ›</button></div>
    <button class="btn sec" data-tb="1">Barajar de nuevo</button>`+pie();}
 // ---------- Relaciones
-function vMapa(){let h=`<h2>Relaciones entre unidades, conceptos y preguntas</h2><p class="muted">Cada unidad de los apuntes con sus conceptos y casos, y las preguntas que se apoyan en ella. Al final, los conceptos que sirven para más de una pregunta: son los mejores puentes para relacionar ideas.</p>`;
+function vMapa(){let h=`<h2>Relaciones entre unidades, conceptos y preguntas</h2><p class="muted">Cada unidad de los apuntes con sus conceptos y casos, y las preguntas que se apoyan en ella. Al final, los conceptos que sirven para más de una pregunta: son los mejores puentes para relacionar ideas. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p>`;
   for(const u of D.units){const bs=Object.keys(D.boxes).filter(b=>D.boxes[b].u===u.n);const qs=D.unitQ[u.n]||[];
     h+=`<details class="box"><summary><span class="unit">Unidad ${u.n}</span><span>${esc(u.t)}</span></summary><div class="bx">
      <div class="chips" style="margin:6px 0">${qs.map(n=>`<button class="chip" data-q="${n}">Pregunta ${n}</button>`).join('')||'<span class="muted">Ninguna pregunta se apoya directamente en esta unidad.</span>'}</div>
@@ -303,7 +313,7 @@ function sortear(){const P=sim.mod==='C'?3:4;const usadas=new Set(sim.el);const 
   for(let i=0;i<P;i++){const bl=orden[i%orden.length];let pool=D.q.filter(q=>q.b===bl&&!usadas.has(q.n)).map(q=>q.n);if(!pool.length)pool=D.q.filter(q=>!usadas.has(q.n)).map(q=>q.n);
     const n=barajar(pool)[0];usadas.add(n);sim.sort.push(n)}}
 function vSimulacro(){const nel=sim.mod==='C'?1:2;
-  let h=`<h2>Simulacro</h2><p class="muted">Reproduce la mecánica de la prueba: se elige${nel>1?'n':''} ${nel} pregunta${nel>1?'s':''}, se sortean ${sim.mod==='C'?3:4} entre las restantes y se descarta una de las sorteadas.</p>
+  let h=`<h2>Simulacro</h2><p class="muted">Reproduce la mecánica de la prueba: se elige${nel>1?'n':''} ${nel} pregunta${nel>1?'s':''}, se sortean ${sim.mod==='C'?3:4} entre las restantes y se descarta una de las sorteadas. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p>
   <div class="chips"><button class="chip ${sim.mod==='C'?'on':''}" data-sm="C">Evaluación continua</button><button class="chip ${sim.mod==='EU'?'on':''}" data-sm="EU">Evaluación única final</button></div>
   <h3>1. Pregunta${nel>1?'s':''} elegida${nel>1?'s':''}</h3>`;
   for(let i=0;i<nel;i++)h+=`<select class="f" data-se="${i}" style="margin:4px 0"><option value="">— Elegir —</option>${D.q.map(q=>`<option value="${q.n}" ${sim.el[i]==q.n?'selected':''} ${sim.el.includes(q.n)&&sim.el[i]!=q.n?'disabled':''}>${q.n}. ${esc(q.q.slice(0,70))}${q.q.length>70?'…':''}</option>`).join('')}</select>`;
@@ -316,7 +326,7 @@ function vSimulacro(){const nel=sim.mod==='C'?1:2;
 function pie(){return `<footer>Herramienta de autoevaluación basada en los <a href="index.html" target="_blank" rel="noopener">apuntes de la asignatura</a>. © 2026 Carlos Castro-Castro · Departamento de Información y Documentación · Universidad de Granada · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.<br>Programada con asistencia de IA generativa según el diseño del profesor; no usa IA mientras funciona (<a href="${WEB}ia.html" target="_blank" rel="noopener">declaración de uso de IA</a>). El progreso y las grabaciones se guardan solo en este dispositivo.</footer>`}
 // ---------- Eventos
 document.addEventListener('click',e=>{const t=e.target.closest('button,#flash,[data-ayuda]');if(!t)return;
-  if(t.dataset.ayuda){e.preventDefault();return ir('ayuda')}
+  if(t.dataset.ayuda){e.preventDefault();ir('ayuda');const sec=document.getElementById(t.dataset.ayuda);if(sec)sec.scrollIntoView();return}
   if(t.dataset.grabar)return grabar(+t.dataset.grabar);
   if(t.dataset.parar){if(rec.mr&&rec.mr.state==='recording')rec.mr.stop();return}
   if(t.dataset.cancelar){if(rec.mr&&rec.mr.state==='recording'){rec.descartar=true;rec.mr.stop()}return ir('ficha',+t.dataset.cancelar)}
