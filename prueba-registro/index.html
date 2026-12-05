@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Registro del examen oral · versión de prueba</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#5d6472;--line:#d7deea;--acc:#2f5fb3;--acc-bg:#e8eefa;
+--l0:#b4462f;--l1:#b07a1f;--l2:#3c7a5a;--l3:#2f5fb3;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+header{background:#16213a;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0 12px 0 0;font-weight:650}
+header select,header button{font:inherit}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:52px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.warn{color:var(--l0)}
+.q{border-left:4px solid var(--acc)}
+.q h3{margin:0 0 4px;font-size:15px}
+.qtag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.exp{font-size:13px;color:var(--muted);margin:4px 0 8px;padding-left:18px}
+.guia{margin:4px 0 10px;font-size:13px;background:#f8f9fd;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.guia summary{cursor:pointer;color:var(--acc);font-weight:600}
+.guia .g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:6px}
+.guia ul{margin:3px 0 6px;padding-left:18px}.guia p{margin:2px 0 6px}
+.guia .rq{border-top:1px dashed var(--line);padding-top:5px}.rqi{display:block;margin:2px 0 0 10px}.rqi::before{content:'› '}
+@media (max-width:700px){.guia .g2{grid-template-columns:1fr}}
+@media print{.guia{display:none}}
+.crit{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;margin:5px 0}
+.crit .n{font-weight:600;font-size:13px}
+.lv{display:flex;gap:4px;flex-wrap:wrap}
+.lv button{padding:7px 10px;font-size:13px;min-width:92px}
+.lv button.on[data-l="0"]{background:var(--l0);border-color:var(--l0);color:#fff}
+.lv button.on[data-l="1"]{background:var(--l1);border-color:var(--l1);color:#fff}
+.lv button.on[data-l="2"]{background:var(--l2);border-color:var(--l2);color:#fff}
+.lv button.on[data-l="3"]{background:var(--l3);border-color:var(--l3);color:#fff}
+.pts{width:64px;text-align:right}
+.tot{font-weight:700;font-size:18px}
+.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips label{font-size:13px;margin-right:12px;white-space:nowrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;min-width:54px;display:inline-block}
+.timer.late{color:var(--l0)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.muted{color:var(--muted);font-size:12px}
+.big{font-size:22px;font-weight:700}
+@media (max-width:700px){.crit{grid-template-columns:1fr}.lv button{min-width:0;flex:1}}
+@media print{header,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid;border-color:#999}}
+.card.q.desc{opacity:.55;border-style:dashed}
+.dbtn.on{background:#fbecec}
+.gbtn.on{background:#b4462f;border-color:#b4462f;color:#fff}
+.gbtn:disabled{opacity:.45;cursor:not-allowed}
+.prop select{min-width:90px}
+.aviso{border-left:4px solid var(--l1);background:#fdf6e9;padding:6px 10px;border-radius:6px;font-size:13px}
+.grab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
+.grab audio{height:34px;flex:1;min-width:240px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Registro del examen oral</h1>
+  <select id="asig" aria-label="Asignatura"><option value="PAV">Patrimonio Audiovisual</option><option value="MICGD">Metodología de la Investigación (MICGD)</option></select>
+  <button id="nuevo" class="pri">Nuevo estudiante</button>
+  <button id="guardar">Guardar</button>
+  <button id="verLista">Examinados (<span id="nList">0</span>)</button>
+  <button id="csv">Exportar CSV</button>
+  <button id="copia">Copia de seguridad</button>
+  <button id="recup">Recuperar copia</button><input type="file" id="fcopia" accept=".json,application/json" hidden>
+  <button id="imprimir">Imprimir hoja</button>
+</header>
+<main>
+  <p class="aviso">Versión de prueba del formulario del profesor, sin la guía de corrección. Los datos y las grabaciones se guardan solo en este navegador.</p>
+  <div class="card">
+    <div class="row">
+      <label class="f" style="flex:2;min-width:220px">Estudiante<input id="est" placeholder="Apellidos, nombre"></label>
+      <label class="f">Modalidad<select id="mod"><option value="C">Continua (elige 1 · se proponen 3 · responde 2)</option><option value="EU">Evaluación única (elige 2 · se proponen 4 · responde 3)</option></select></label>
+      <label class="f">Convocatoria<select id="conv"><option>Ordinaria</option><option>Extraordinaria</option></select></label>
+      <label class="f">Fecha<input id="fecha" type="date"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="f" style="flex:1;min-width:260px">Pregunta elegida por el estudiante<select id="elegida"></select></label>
+      <label class="f" style="flex:1;min-width:260px" id="lblEl2">Segunda pregunta elegida (evaluación única)<select id="elegida2"></select></label>
+    </div>
+    <div class="row prop" style="margin-top:10px" id="propRow"></div>
+    <div class="row" style="margin-top:8px">
+      <b id="reglaTxt" style="flex-basis:100%"></b>
+      <span class="muted" style="flex:1">El estudiante elige y sortea en el simulacro proyectado (autoevaluación en modo examen). Aquí solo se anotan los números que salen en pantalla y la descartada.</span>
+      <button id="sortear" title="Solo si el simulacro no está disponible">Sorteo de respaldo</button>
+    </div>
+    <label class="noprint" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" id="inf"> El estudiante ha sido informado de que sus respuestas se graban (necesario para activar «Grabar»)</label>
+  </div>
+
+  <div id="preguntas"></div>
+
+  <div class="card">
+    <div class="flex">
+      <div><div class="muted" id="notaLbl">Puntos de la prueba oral (suma de las 3 preguntas ÷ 10, máx. 3)</div><div class="big" id="nota">—</div><div class="muted" id="sumaTxt"></div></div>
+      <label class="f">Valoración global de madurez<select id="madG"><option value="">—</option><option>No alcanza</option><option>Parcial</option><option>Lograda</option><option>Excelente</option></select></label>
+      <label class="f">¿Repregunta?<select id="repreg"><option value="">—</option><option>No</option><option>Sí, una</option><option>Sí, varias</option></select></label>
+    </div>
+    <div class="chips" style="margin-top:8px"><span class="muted">Señales de madurez:</span>
+      <label><input type="checkbox" class="sen" value="Ejemplo propio">Ejemplo propio</label>
+      <label><input type="checkbox" class="sen" value="Distingue hechos y opiniones">Distingue hechos y opiniones</label>
+      <label><input type="checkbox" class="sen" value="Reconoce lo que no sabe">Reconoce lo que no sabe</label>
+      <label><input type="checkbox" class="sen" value="Relaciona temas">Relaciona temas</label>
+      <label><input type="checkbox" class="sen" value="Aplica a su proyecto o profesión">Aplica a su proyecto o profesión</label>
+    </div>
+    <label class="f" style="margin-top:8px">Observaciones generales<textarea id="obsG"></textarea></label>
+  </div>
+
+  <div class="card noprint" id="grabs"></div>
+
+  <div class="card noprint" id="lista" hidden>
+    <div class="flex" style="justify-content:space-between"><b>Estudiantes examinados</b><span class="muted">Se guardan solo en este navegador. Exporta el CSV al terminar.</span></div>
+    <table><thead><tr><th>Estudiante</th><th>Asig.</th><th>Mod.</th><th>Preguntas</th><th>Nota</th><th>Fecha</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <p class="muted noprint">Puntos por nivel (editables en cada casilla): Concepto 0 · 1,5 · 3 · 4 — Caso 0 · 1 · 1,5 · 2 — Madurez 0 · 1 · 2 · 3 — Expresión 0 · 0,5 · 0,75 · 1. Cada pregunta, sobre 10. Puntos de la prueba = suma de las preguntas ÷ 10: en continua, 3 preguntas respondidas (1 elegida + 2 de las 3 propuestas), máx. 3 (+ prácticas hasta 5 + asistencia y actividad en teoría hasta 2); en evaluación única, 5 preguntas respondidas (2 elegidas + 3 de las 4 propuestas), máx. 5 (+ prácticas hasta 5).</p>
+</main>
+
+<script>
+const BANCO={"PAV":{"bloques":{"A":"Qué es el patrimonio y por qué se pierde (temas 1-2)","B":"El cine: documento, memoria e institución (tema 5)","C":"Radio y televisión (temas 4 y 6)","D":"Prensa, fotografía y publicidad (temas 3, 7 y 8)","E":"Quién decide: acceso, memoria y difusión"},"q":[{"q":"«El patrimonio audiovisual es mucho más que cine.» Explique qué abarca y por qué, aun así, la historia de su protección empieza por el cine.","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"La mayor parte del cine mudo se ha perdido. ¿Por qué, si no eran malas películas? ¿Qué lección deja para el presente?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Explique la cadena patrimonial con el caso de las vistas Lumière. ¿Qué ocurre si falla un eslabón?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué aportó la Recomendación de la UNESCO de 1980 sobre las imágenes en movimiento? ¿Por qué importa que diga «deberían» y no «deben»?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"El 27 de octubre es el Día Mundial del Patrimonio Audiovisual. ¿Qué problema intenta hacer visible y qué haría falta para que fuera algo más que un gesto simbólico?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Conservar no es preservar.» Explique la diferencia y por qué digitalizar no resuelve el problema por sí solo.","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"De nada sirve conservar lo que no se puede encontrar. ¿Por qué un documento audiovisual sin describir es casi un documento perdido, y qué datos hay que extraer antes de archivarlo?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Un documento accesible vale más que uno en la estantería.» ¿Por qué se dice que el acceso es la asignatura pendiente del patrimonio audiovisual y qué lo limita?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"El Dorado (1921) es un melodrama comercial. ¿Por qué hoy es también un documento? ¿Qué consecuencia tiene para decidir qué se conserva?","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Toda película es a la vez mito y testimonio. Explíquelo con El triunfo de la voluntad y razone por qué «conservar no es aprobar».","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Por qué hicieron falta las filmotecas y qué hacen que no hace la industria? Explique su origen y comente el caso de una filmoteca concreta.","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué conserva una grabación de voz que no conserva su transcripción? Ponga un ejemplo de lo que se ha perdido por no grabarlo.","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Los soportes sonoros son frágiles. ¿Cómo se digitaliza «con criterio» un archivo sonoro y qué hay que conservar además del audio?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Una emisora tiene mucho archivo, pero poco es «suyo». ¿Qué significa distinguir entre patrimonio propio y ajeno, y qué consecuencias tiene para reutilizarlo?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Durante años las televisiones borraban sus propios programas. ¿Por qué? ¿Qué dificultades añade la televisión frente al cine?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Quién está obligado a guardar la televisión y la radio en España? Compárelo con Francia y valore si el modelo español es suficiente.","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"La prensa en papel parece fácil de conservar. ¿Por qué no lo es, y qué cambia cuando el periódico es una web?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Por qué la fotografía es un patrimonio especialmente disperso y frágil? ¿Qué papel tienen los archivos de prensa?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Comprar unos negativos, ¿da derecho a publicarlos? Explíquelo con el caso de Vivian Maier.","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Por qué un anuncio puede ser patrimonio? ¿Qué nos cuenta la publicidad que no cuentan otros documentos?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Quién guarda lo que solo existe en internet? Explíquelo con la prensa nacida digital y el Archivo de la Web Española, y aplíquelo a los vídeos que cualquier usuario publica en las plataformas.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Restaurar en 4K una imagen de 1895, ¿es conservarla o transformarla? Explíquelo con ¡Lumière! y con la diferencia entre resignificar y falsear en Martín Patino.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué quiere decir que en Martín Patino el archivo es un argumento? ¿Qué nos enseña sobre quién decide qué se conserva y para quién?","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Por qué la UNESCO inscribe en Memoria del Mundo los archivos de Ana Frank o de Tuol Sleng? ¿Qué significa que el horror también sea patrimonio?","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué merece conservarse, quién decide y para quién? Responda con dos casos del curso.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]}]},"MICGD":{"bloques":{"A":"El conocimiento científico y el método (temas 1-2)","B":"Buscar, evaluar y citar (tema 2 y prácticas 1-2)","C":"La comunicación en el universo digital (tema 3)","D":"Investigar en los medios y en el cine (temas 4-5)","E":"Imagen, sonido y método"},"q":[{"q":"«¿Cómo se sabe que es verdad?» ¿Qué diferencia hay entre encontrar información y responder a una pregunta de investigación?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Se dice que quien investiga es «notario de su tiempo» para los que vengan después. ¿Qué significa formar parte del hilo de transmisión del conocimiento?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué hace fiable la investigación del equipo de Spotlight? Señale las fases del método que se reconocen en la película.","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Elija uno de los doce principios de Popper. Explíquelo e indique en qué situación profesional resultaría más difícil cumplirlo.","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Nadie inventó el método científico de una vez. ¿Qué elementos lo componen y por qué se dice que es lo que la humanidad aprendió sobre cómo saber?","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué convierte una afirmación en una hipótesis científica? Aplíquelo a «las redes sociales polarizan».","b":"A","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Encontrarlo en internet no es encontrarlo.» ¿Cómo se decide si una página web es una fuente fiable? Aplíquelo a una cita célebre que circula sin fuente.","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué diferencia hay entre buscar en Google y buscar en una base de datos científica o en un repositorio? Explique cómo diseñaría una búsqueda para un tema de investigación.","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Por qué citar es parte del método y no un trámite? ¿Cómo se cita y cómo se registra el uso de la IA en una investigación?","b":"B","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Del poder de publicar al poder de ordenar.» Explique esta idea con Ciudadano Kane y La red social.","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Orwell temía que se prohibieran los libros; Huxley, que nadie quisiera leerlos. ¿Cuál de las dos distopías describe mejor nuestro ecosistema informativo?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué es una tecnópolis según Neil Postman? Aplique una de sus ideas sobre el cambio tecnológico a una herramienta de uso cotidiano.","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué nos ayuda a pensar Ortega y Gasset sobre la técnica y sobre la masa? ¿Sigue vigente?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Con la inteligencia artificial, el informador ya no es necesario.» ¿Está de acuerdo? ¿Cómo se usa la IA en una investigación sin perder el rigor?","b":"C","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Documentar no es guardar.» ¿Qué hace un servicio de documentación en un medio de comunicación?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Una misma imagen puede ilustrar noticias opuestas. ¿Por qué «la imagen no habla sola» y cómo se describe para poder recuperarla?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Verificar es investigar.» ¿Cómo ha cambiado el trabajo documental con la redacción digital y las plataformas?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué hace un documentalista cinematográfico o film researcher, y por qué su trabajo empieza antes del rodaje?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"En una ficción basada en hechos reales, ¿qué diferencia hay entre verdad y verosimilitud? ¿Qué papel tiene el anacronismo?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Se quiere usar material de archivo ajeno en una pieza. ¿Qué hay que comprobar antes de usarlo?","b":"D","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Ver no es saber.» Explíquelo con Muerte de un miliciano (Capa, 1936) e indique qué datos necesita una fotografía para ser un documento fiable.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Llega una foto que circula como «de esta mañana». ¿Cómo se comprueba de dónde y de cuándo es, y si la ha generado una IA?","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"¿Qué tiene de particular documentar el sonido? Trate las fuentes, las licencias y la ética.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"«Una cifra parece un hecho, pero es el resultado de un método.» ¿Qué preguntas habría que hacer a un dato de audiencia antes de usarlo?","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]},{"q":"Después de este curso, ¿por qué se puede decir que el método es un antídoto contra la desinformación? Respóndalo con dos casos del curso.","b":"E","claves":[],"caso":"","min":"","exc":"","err":"","rep":[]}]}};
+const CRIT=[["con","Concepto",[0,1.5,3,4]],["cas","Caso o ejemplo",[0,1,1.5,2]],["mad","Madurez",[0,1,2,3]],["exp","Expresión",[0,0.5,0.75,1]]];
+const NIV=["No alcanza","Parcial","Logrado","Excelente"];
+const KEY="examenOral2627v3";
+const PLAN={C:{el:1,pr:3,resp:3},EU:{el:2,pr:4,resp:5}};
+let st=null, timers={};
+const $=s=>document.querySelector(s);
+const ls={get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(e){alert('No se ha podido guardar en este navegador: exporta el CSV.');return false}}};
+
+// ---------- Grabación (IndexedDB, solo en este navegador)
+let _db=null;const rec={mr:null,i:null,reg:null,ch:[],t0:0};
+function dbo(){return _db?Promise.resolve(_db):new Promise((res,rej)=>{const r=indexedDB.open('examenOral2627audio',1);
+  r.onupgradeneeded=()=>{const s=r.result.createObjectStore('grab',{keyPath:'id',autoIncrement:true});s.createIndex('reg','reg')};
+  r.onsuccess=()=>{_db=r.result;res(_db)};r.onerror=()=>rej(r.error)})}
+function idb(modo,fn){return dbo().then(db=>new Promise((res,rej)=>{const tx=db.transaction('grab',modo);const r=fn(tx.objectStore('grab'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}))}
+function grabsDe(reg){return idb('readonly',s=>s.index('reg').getAll(reg)).then(L=>(L||[]).sort((a,b)=>a.id-b.id))}
+function borrarGrabsDe(reg){return grabsDe(reg).then(L=>Promise.all(L.map(g=>idb('readwrite',s=>s.delete(g.id)))))}
+async function grabar(i){
+  if(rec.mr){if(rec.i===i&&rec.reg===st.id){rec.mr.stop()}else alert('Ya hay una grabación en curso.');return}
+  const q=st.q[i];if(!st.inf||!q.num)return;
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('No se ha podido usar el micrófono: '+e.message);return}
+  let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:48000})}catch(e){mr=new MediaRecorder(stream)}Object.assign(rec,{mr,i,reg:st.id,ch:[],t0:Date.now()});
+  mr.ondataavailable=e=>{if(e.data.size)rec.ch.push(e.data)};
+  mr.onstop=async()=>{stream.getTracks().forEach(x=>x.stop());const blob=new Blob(rec.ch,{type:mr.mimeType||'audio/webm'});
+    const g={reg:rec.reg,i:rec.i,num:q.num,tipo:q.tipo,est:st.est,asig:st.asig,fecha:new Date().toISOString(),dur:Math.round((Date.now()-rec.t0)/1000),blob};
+    Object.assign(rec,{mr:null,i:null,reg:null,ch:[]});
+    if(timers[i]){clearInterval(timers[i].h);delete timers[i]}
+    try{await idb('readwrite',s=>s.add(g))}catch(e){alert('No se ha podido guardar la grabación: '+e.message)}
+    if(st.est.trim()){const all=ls.get();const k=all.findIndex(x=>x.id===st.id);if(k>=0)all[k]=st;else all.push(st);ls.set(all);lista()}
+    pintar();verGrabs();};
+  mr.start(1000);
+  if(!timers[i]){const t0=Date.now();timers[i]={h:setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const el=document.getElementById('t'+i);if(el){el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('late',s>=180)}},500)}}
+  pintar();}
+const urls={};
+function nombreArchivo(g){const ext=/mp4/.test(g.blob.type)?'m4a':/ogg/.test(g.blob.type)?'ogg':'webm';
+  return `${g.asig}_${(g.est||'sin_nombre').replace(/[^\p{L}\p{N}]+/gu,'_')}_P${g.num}_${(d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0'))(new Date(g.fecha))}.${ext}`}
+async function verGrabs(){const c=$('#grabs');if(!st){c.innerHTML='';return}
+  let L=[];try{L=await grabsDe(st.id)}catch(e){c.innerHTML='<b>Grabaciones</b><p class="muted">Este navegador no permite guardar grabaciones.</p>';return}
+  c.innerHTML=`<div class="flex" style="justify-content:space-between"><b>Grabaciones de este estudiante (${L.length})</b><span class="muted">Se guardan solo en este navegador. Descárguelas al terminar la sesión.</span></div>`+
+    (L.length?L.map(g=>{urls[g.id]=urls[g.id]||URL.createObjectURL(g.blob);return `<div class="grab"><span>Pregunta <b>${g.num}</b> (${g.tipo==='elegida'?'elegida':'sorteada'}) · ${Math.floor(g.dur/60)}:${String(g.dur%60).padStart(2,'0')}</span><audio controls preload="none" src="${urls[g.id]}"></audio><a href="${urls[g.id]}" download="${esc(nombreArchivo(g))}">Descargar</a><button class="warn" data-bg="${g.id}">Borrar</button></div>`}).join(''):'<p class="muted">Ninguna todavía.</p>');
+  c.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{if(!confirmar('¿Borrar esta grabación?'))return;idb('readwrite',s=>s.delete(+b.dataset.bg)).then(verGrabs)});}
+
+function autoguardar(){if(!st||!st.est.trim())return;const all=ls.get();const k=all.findIndex(x=>x.id===st.id);if(k>=0)all[k]=st;else all.push(st);ls.set(all);$('#nList').textContent=all.length}
+function nuevo(){
+  st={id:Date.now(),asig:$('#asig').value,est:'',mod:'C',conv:'Ordinaria',fecha:new Date().toISOString().slice(0,10),q:[],madG:'',repreg:'',sen:[],obsG:'',inf:false};
+  ajustarN();
+  pintar();verGrabs();
+}
+function blankQ(tipo){return {num:'',tipo,desc:false,lv:{},pts:{},obs:''}}
+function pintar(){
+  $('#asig').value=st.asig;$('#est').value=st.est;$('#mod').value=st.mod;$('#conv').value=st.conv;$('#fecha').value=st.fecha;$('#reglaTxt').textContent=st.mod==='EU'?`${st.conv} · Evaluación única: 2 elegidas + 4 sorteadas; contesta 3 de las sorteadas (descarta 1) → 5 respuestas, máx. 5 puntos`:`${st.conv} · Evaluación continua: 1 elegida + 3 sorteadas; contesta 2 de las sorteadas (descarta 1) → 3 respuestas, máx. 3 puntos`;
+  const B=BANCO[st.asig],b=B;$('#elegida').innerHTML='<option value="">— elige —</option>'+b.q.map((x,i)=>`<option value="${i+1}">${i+1} [${x.b}]. ${x.q.slice(0,90)}${x.q.length>90?'…':''}</option>`).join('');
+  $('#elegida2').innerHTML=$('#elegida').innerHTML;$('#elegida').value=st.q[0].num;
+  const eu=st.mod==='EU';$('#lblEl2').hidden=!eu;if(eu)$('#elegida2').value=st.q[1].num;
+  const pr=st.q.map((q,i)=>[q,i]).filter(([q])=>q.tipo==='propuesta');
+  $('#propRow').innerHTML=`<span class="muted" style="align-self:center">Sorteadas en pantalla:</span>`+pr.map(([q,i],k)=>`<label class="f">Sorteada ${k+1}<select data-i="${i}" class="qn"><option value="">—</option>${b.q.map((x,n)=>`<option value="${n+1}" ${String(q.num)===String(n+1)?'selected':''}>${n+1}</option>`).join('')}</select></label>`).join('')
+    +`<label class="f">Descartada<select id="descSel"><option value="">—</option>${pr.filter(([q])=>q.num).map(([q,i])=>`<option value="${i}" ${q.desc?'selected':''}>${q.num}</option>`).join('')}</select></label>`;
+  $('#inf').checked=!!st.inf;
+  $('#madG').value=st.madG;$('#repreg').value=st.repreg;$('#obsG').value=st.obsG;
+  document.querySelectorAll('.sen').forEach(c=>c.checked=st.sen.includes(c.value));
+  const cont=$('#preguntas');cont.innerHTML='';
+  st.q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='card q'+(q.desc?' desc':'');
+    const opts=b.q.map((x,k)=>`<option value="${k+1}" ${String(q.num)===String(k+1)?'selected':''}>${k+1} [${x.b}]</option>`).join('');
+    const p=q.num?b.q[q.num-1]:null;
+    d.innerHTML=`<div class="flex" style="justify-content:space-between"><span class="qtag">${q.tipo==='elegida'?'Elegida por el estudiante':'Sorteada'}${q.desc?' · DESCARTADA':''}${p?' · Bloque '+p.b+': '+esc(B.bloques[p.b]):''}</span>
+      <span class="flex noprint"><label class="muted">N.º <select data-i="${i}" class="qn"><option value="">—</option>${opts}</select></label>
+      ${q.tipo==='propuesta'?`<button data-d="${i}" class="dbtn${q.desc?' on':''}">${q.desc?'Recuperar':'Descartar'}</button>`:''}<button data-g="${i}" class="gbtn${rec.i===i&&rec.reg===st.id?' on':''}" ${(!st.inf||!q.num)&&!(rec.i===i&&rec.reg===st.id)?'disabled title="Marque «informado» y asigne la pregunta"':''}>${rec.i===i&&rec.reg===st.id?'■ Parar grabación':'● Grabar'}</button><button data-t="${i}" class="tbtn">${timers[i]?'Parar':'Cronómetro'}</button><span class="timer" id="t${i}">0:00</span></span></div>
+      <h3>${p?esc(p.q):'<span class="muted">Sin pregunta asignada</span>'}</h3>
+      ${q.desc?'':(p?guia(p,i):'')}
+      ${q.desc?'':CRIT.map(([k,n,v])=>`<div class="crit"><span class="n">${n}</span><span class="lv">${NIV.map((nv,l)=>`<button data-i="${i}" data-k="${k}" data-l="${l}" class="${q.lv[k]===l?'on':''}">${nv}</button>`).join('')}</span><input class="pts" data-i="${i}" data-k="${k}" type="number" step="0.25" min="0" max="${v[3]}" value="${q.pts[k]??''}" aria-label="Puntos ${n}"></div>`).join('')}
+      ${q.desc?'':`<div class="flex" style="justify-content:space-between;margin-top:6px"><textarea data-i="${i}" class="qo" placeholder="Observaciones de esta pregunta">${q.obs||''}</textarea></div>
+      <div style="text-align:right">Puntos: <span class="tot">${sumQ(q)}</span> / 10</div>`}`;
+    cont.appendChild(d);
+  });
+  calcNota();autoguardar();
+}
+function sumQ(q){const s=CRIT.reduce((a,[k])=>a+(parseFloat(q.pts[k])||0),0);return Math.round(s*100)/100}
+function resp(x){return x.q.filter(q=>!q.desc)}
+function calcNota(){const R=resp(st);const qs=R.filter(q=>CRIT.some(([k])=>q.pts[k]!==undefined&&q.pts[k]!==''));
+  const N=PLAN[st.mod].resp;const suma=Math.round(R.reduce((a,q)=>a+sumQ(q),0)*100)/100;
+  const n=qs.length?Math.round(suma/10*100)/100:null;const tope=N;
+  const nd=st.q.filter(q=>q.desc).length;
+  if(R.length!==N&&st.q.some(q=>q.num))$('#sumaTxt').dataset.av=nd?'':'1';
+  $('#notaLbl').textContent=`Puntos de la prueba oral (suma de las ${N} preguntas ÷ 10, máx. ${tope})`;
+  $('#nota').textContent=n===null?'—':coma(n)+' / '+tope;
+  $('#sumaTxt').textContent=(n===null?'':`Suma de preguntas: ${coma(suma)} de ${N*10}`)+(R.length!==N?` · Falta marcar la pregunta descartada (${R.length} de ${N} en juego)`:'');
+  st.nota=n;st.suma=n===null?null:suma;st.tope=tope;}
+function coma(v){return String(v).replace('.',',')}
+function ajustarN(){const P=PLAN[st.mod];const old=st.q;const el=old.filter(q=>q.tipo==='elegida');const pr=old.filter(q=>q.tipo!=='elegida');
+  while(el.length<P.el)el.push(blankQ('elegida'));el.length=P.el;while(pr.length<P.pr)pr.push(blankQ('propuesta'));pr.length=P.pr;pr.forEach(q=>q.tipo='propuesta');
+  if(P.pr!==(old.filter(q=>q.tipo!=='elegida').length))pr.forEach(q=>{q.num='';q.desc=false});
+  if(pr.filter(q=>q.desc).length>1)pr.forEach(q=>q.desc=false);st.q=[...el,...pr];}
+const abiertas=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.guia')){const i=+d.dataset.i;d.open?abiertas.add(i):abiertas.delete(i)}},true);
+function guia(p,i){return '';const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  return `<details class="guia" data-i="${i}" ${abiertas.has(i)?'open':''}><summary>Guía del profesor: claves, mínimo, excelente, errores y repreguntas</summary>
+  <div class="g2"><div><b>Claves (concepto)</b><ul>${li(p.claves)}</ul></div>
+  <div><b>Caso válido</b><p>${esc(p.caso)}</p><b>Mínimo para aprobar</b><p>${esc(p.min)}</p>
+  <b>Excelente (madurez)</b><p>${esc(p.exc)}</p><b>Errores típicos</b><p>${esc(p.err)}</p></div></div>
+  <div class="rq"><b>Repreguntas:</b> ${p.rep.map(r=>`<span class="rqi">${esc(r)}</span>`).join('')}</div></details>`}
+function mezcla(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sortear(){const B=BANCO[st.asig];const qs=B.q;const P=PLAN[st.mod];
+  const els=st.q.filter(q=>q.tipo==='elegida').map(q=>parseInt(q.num)).filter(Boolean);
+  const usadas=new Set(els);const bEl=new Set(els.map(n=>qs[n-1].b));
+  // Bloques distintos entre sí; primero los que no son de las elegidas
+  const orden=[...mezcla(Object.keys(B.bloques).filter(k=>!bEl.has(k))),...mezcla(Object.keys(B.bloques).filter(k=>bEl.has(k)))];
+  st.q.filter(q=>q.tipo==='propuesta').forEach((q,i)=>{const bl=orden[i%orden.length];
+    let pool=qs.map((x,k)=>k+1).filter(n=>qs[n-1].b===bl&&!usadas.has(n));
+    if(!pool.length)pool=qs.map((x,k)=>k+1).filter(n=>!usadas.has(n));
+    const n=mezcla(pool)[0];usadas.add(n);q.num=n;q.desc=false;});
+  pintar();}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.matches('.lv button')){const i=+t.dataset.i,k=t.dataset.k,l=+t.dataset.l;const q=st.q[i];q.lv[k]=l;q.pts[k]=CRIT.find(c=>c[0]===k)[2][l];pintar();}
+  if(t.matches('.dbtn')){const i=+t.dataset.d;const q=st.q[i];if(q.desc){q.desc=false}else{st.q.forEach(x=>x.desc=false);q.desc=true}pintar();return}
+  if(t.matches('.gbtn')){grabar(+t.dataset.g);return}
+  if(t.matches('.tbtn')){const i=t.dataset.t;if(timers[i]){clearInterval(timers[i].h);delete timers[i];t.textContent='Cronómetro';return}
+    const t0=Date.now();t.textContent='Parar';timers[i]={h:setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const el=document.getElementById('t'+i);if(el){el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('late',s>=180)}},500)};}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('.qn')){const i=+t.dataset.i;if(t.value&&st.q.some((q,k)=>k!==i&&String(q.num)===String(t.value))){alert('Esa pregunta ya está anotada.');pintar();return}st.q[i].num=t.value;if(!t.value)st.q[i].desc=false;pintar();}
+  if(t.id==='descSel'){st.q.forEach(q=>q.desc=false);if(t.value!=='')st.q[+t.value].desc=true;pintar();}
+  if(t.id==='inf'){st.inf=t.checked;pintar();}
+  if(t.matches('.pts')){st.q[+t.dataset.i].pts[t.dataset.k]=t.value;st.q[+t.dataset.i].lv[t.dataset.k]=undefined;pintar();}
+  if(t.matches('.qo')){st.q[+t.dataset.i].obs=t.value;autoguardar()}
+  if(t.matches('.sen')){st.sen=[...document.querySelectorAll('.sen:checked')].map(c=>c.value);autoguardar()}
+});
+$('#est').oninput=e=>{st.est=e.target.value;autoguardar()};$('#conv').onchange=e=>{st.conv=e.target.value;pintar();};$('#fecha').onchange=e=>st.fecha=e.target.value;
+$('#obsG').oninput=e=>{st.obsG=e.target.value;autoguardar()};$('#madG').onchange=e=>st.madG=e.target.value;$('#repreg').onchange=e=>st.repreg=e.target.value;
+$('#mod').onchange=e=>{st.mod=e.target.value;ajustarN();pintar();};
+$('#asig').onchange=e=>{if(st.q.some(q=>q.num)&&!confirmar('Cambiar de asignatura borra las preguntas asignadas.'))return e.target.value=st.asig;st.asig=e.target.value;st.q.forEach(q=>q.num='');pintar();};
+function cambiaElegida(i,v){const otra=st.q.find((q,k)=>k!==i&&q.tipo==='elegida');if(v&&otra&&String(otra.num)===String(v)){alert('Esa pregunta ya es la otra elegida.');pintar();return}
+  if(v&&st.q.some((q,k)=>k!==i&&String(q.num)===String(v))){alert('Esa pregunta ya figura entre las sorteadas.');pintar();return}
+  st.q[i].num=v;pintar();}
+$('#elegida').onchange=e=>cambiaElegida(0,e.target.value);
+$('#elegida2').onchange=e=>cambiaElegida(1,e.target.value);
+$('#sortear').onclick=()=>{if(!confirmar('Sorteo de respaldo: úselo solo si el simulacro proyectado no está disponible. Sustituye las sorteadas anotadas. ¿Continuar?'))return;sortear()};
+function confirmar(msg){return window.confirm(msg)}
+function guardar(){if(!st.est.trim()){alert('Falta el nombre del estudiante.');return}const all=ls.get();const i=all.findIndex(x=>x.id===st.id);if(i>=0)all[i]=st;else all.push(st);if(ls.set(all)){lista();flash('Guardado')}}
+function flash(m){const b=$('#guardar');const o=b.textContent;b.textContent=m+' ✓';setTimeout(()=>b.textContent=o,1200)}
+$('#guardar').onclick=guardar;
+$('#nuevo').onclick=()=>{if(rec.mr){alert('Pare la grabación antes de cambiar de estudiante.');return}if(st&&st.est&&!ls.get().some(x=>x.id===st.id)&&!confirmar('Este estudiante no está guardado. ¿Empezar otro?'))return;Object.values(timers).forEach(t=>clearInterval(t.h));timers={};nuevo()};
+function lista(){const all=ls.get();$('#nList').textContent=all.length;
+  $('#tb').innerHTML=all.map(x=>`<tr><td>${esc(x.est)}</td><td>${x.asig}</td><td>${x.mod==='EU'?'EU':'Cont.'}</td><td>${resp(x).map(q=>q.num||'—').join(', ')}${x.q.some(q=>q.desc)?' <span class="muted">(desc. '+x.q.find(q=>q.desc).num+')</span>':''}</td><td>${x.nota==null?'—':coma(x.nota)+' / '+(x.tope||(x.mod==='EU'?5:3))}</td><td>${x.fecha}</td><td><button data-a="${x.id}" class="abrir">Abrir</button> <button data-b="${x.id}" class="warn borrar">Borrar</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Nadie todavía.</td></tr>';
+  document.querySelectorAll('.abrir').forEach(b=>b.onclick=()=>{if(rec.mr){alert('Pare la grabación antes de cambiar de estudiante.');return}st=ls.get().find(x=>x.id==b.dataset.a);pintar();verGrabs();window.scrollTo(0,0)});
+  document.querySelectorAll('.borrar').forEach(b=>b.onclick=()=>{if(!confirmar('¿Borrar este registro y sus grabaciones?'))return;const id=+b.dataset.b;ls.set(ls.get().filter(x=>x.id!=id));borrarGrabsDe(id).then(()=>{lista();verGrabs()})});}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#verLista').onclick=()=>{$('#lista').hidden=!$('#lista').hidden;lista()};
+$('#csv').onclick=()=>{const all=ls.get();if(!all.length){alert('No hay registros guardados.');return}
+  const cols=['Estudiante','Asignatura','Modalidad','Convocatoria','Fecha'];for(let i=1;i<=5;i++)cols.push(`P${i} n.º`,`P${i} concepto`,`P${i} caso`,`P${i} madurez`,`P${i} expresión`,`P${i} puntos`,`P${i} observaciones`);
+  cols.push('Elegidas','Sorteadas','Descartada','Suma de preguntas (sobre 30 o 50)','Puntos de la prueba (máx. 3 o 5)','Madurez global','Repregunta','Señales','Observaciones','Informado de la grabación');
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=all.map(x=>{const r=[x.est,x.asig,x.mod==='EU'?'Evaluación única':'Continua',x.conv,x.fecha];const R=resp(x);for(let i=0;i<5;i++){const p=R[i];if(p)r.push(p.num,...CRIT.map(([k])=>p.pts[k]??''),sumQ(p),p.obs);else r.push('','','','','','','')}
+    r.push(x.q.filter(q=>q.tipo==='elegida').map(q=>q.num).join(', '),x.q.filter(q=>q.tipo==='propuesta').map(q=>q.num).join(', '),(x.q.find(q=>q.desc)||{}).num||'',x.suma==null?'':coma(x.suma),x.nota==null?'':coma(x.nota),x.madG,x.repreg,(x.sen||[]).join('; '),x.obsG,x.inf?'Sí':'No');return r.map(q).join(';')});
+  const blob=new Blob(['﻿'+cols.map(q).join(';')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='examen_oral_'+new Date().toISOString().slice(0,10)+'.csv';a.click();};
+$('#imprimir').onclick=()=>window.print();
+// ---------- Copia de seguridad: fichas + grabaciones en un solo archivo
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+$('#copia').onclick=async()=>{const fichas=ls.get();let G=[];try{G=await idb('readonly',s=>s.getAll())||[]}catch(e){}
+  if(!fichas.length&&!G.length){alert('No hay nada que copiar.');return}
+  const b=$('#copia');b.textContent='Preparando…';
+  try{const grab=[];for(const g of G){const {blob,id,...m}=g;grab.push({...m,type:blob.type,b64:await b64(blob)})}
+    const d={tipo:'examenOral2627-copia',version:1,creada:new Date().toISOString(),fichas,grab};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));
+    const n=new Date();a.download=`copia_examen_oral_${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}_${String(n.getHours()).padStart(2,'0')}${String(n.getMinutes()).padStart(2,'0')}.json`;
+    document.body.appendChild(a);a.click();a.remove();b.textContent=`Copia: ${fichas.length} fichas, ${grab.length} grabaciones ✓`}
+  catch(e){alert('No se ha podido preparar la copia: '+e.message);b.textContent='Copia de seguridad'}
+  setTimeout(()=>b.textContent='Copia de seguridad',4000)};
+$('#recup').onclick=()=>{if(rec.mr){alert('Pare la grabación antes.');return}$('#fcopia').value='';$('#fcopia').click()};
+$('#fcopia').onchange=async e=>{const f=e.target.files[0];if(!f)return;let d;
+  try{d=JSON.parse(await f.text())}catch(x){alert('El archivo no es una copia de este formulario.');return}
+  if(!d||d.tipo!=='examenOral2627-copia'){alert('El archivo no es una copia de este formulario.');return}
+  const all=ls.get();let nf=0,ng=0;
+  for(const x of d.fichas||[])if(!all.some(y=>y.id===x.id)){all.push(x);nf++}
+  ls.set(all);
+  let G=[];try{G=await idb('readonly',s=>s.getAll())||[]}catch(x){}
+  for(const g of d.grab||[]){if(G.some(y=>y.reg===g.reg&&y.fecha===g.fecha))continue;
+    const bin=atob(g.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const {b64:_,type,...m}=g;try{await idb('readwrite',s=>s.add({...m,blob:new Blob([u],{type})}));ng++}catch(x){}}
+  lista();verGrabs();alert(`Copia recuperada: ${nf} fichas y ${ng} grabaciones nuevas (lo que ya estaba no se duplica).`)};
+window.addEventListener('beforeunload',e=>{if(rec.mr||(st&&st.est&&!ls.get().some(x=>x.id===st.id))){e.preventDefault();e.returnValue=''}});
+nuevo();lista();
+</script>
+</body>
+</html>

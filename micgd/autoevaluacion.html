@@ -76,6 +76,18 @@ table.prog th{font-size:12px;color:var(--mu);font-weight:600}
 .nv{display:inline-block;min-width:24px;text-align:center;border-radius:6px;padding:1px 4px;font-size:12px;font-weight:700;background:var(--ac2);color:var(--mu)}
 .nv.na{background:#b3342b;color:#fff}.nv.pa{background:#c98a1b;color:#fff}.nv.lo{background:#2b8a5a;color:#fff}.nv.ex{background:#1f5fa8;color:#fff}
 .mini{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 8px;cursor:pointer}
+/* Modo examen (?examen): solo el simulacro, en grande, para proyectar en el aula */
+body.examen{font-size:22px;padding-bottom:20px}
+body.examen nav.tabs,body.examen .hbtn,body.examen footer,body.examen [data-ayuda]{display:none!important}
+body.examen main{max-width:1150px}
+body.examen header h1{font-size:22px}
+body.examen h2{font-size:30px}body.examen h3{font-size:24px}
+body.examen .chip{font-size:20px;padding:8px 16px}
+body.examen select.f{font-size:20px}
+body.examen .btn{font-size:22px;padding:12px 22px}
+body.examen .muted{font-size:19px}
+body.examen .sorteada p,body.examen .resp p{font-size:24px;line-height:1.4}
+body.examen .resp{border-left:6px solid var(--ok)}
 </style>
 </head>
 <body>
@@ -99,6 +111,7 @@ const TIPO={concepto:'Concepto',clave:'Idea clave',caso:'Caso',dato:'Dato',error
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS='repasoOral2627_MICGD';
+const EXAMEN=/[?&#]examen\b/.test(location.search+location.hash);
 let S;try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){S={}}
 S.asig='MICGD';S.est=S.est||{};S.chk=S.chk||{};S.hecha=S.hecha||{};S.rd=S.rd||{};S.rinfo=S.rinfo||{};
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -126,7 +139,7 @@ function estado(n){return S.hecha[A+n]?'ok':''}
 function qnum(n){const e=estado(n);return `<span class="qn ${e}">${n}</span>`}
 function qlink(n){const q=D.q[n-1];return `<button class="qitem" data-q="${n}">${qnum(n)}<span>${esc(q.q)}</span></button>`}
 let vista='preguntas';
-function ir(v,arg){if(rec.mr&&rec.mr.state==='recording'&&v!=='grabando'){rec.descartar=true;rec.mr.stop()}vista=v;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ficha'&&b.dataset.v==='preguntas')));
+function ir(v,arg){if(EXAMEN)v='simulacro';if(rec.mr&&rec.mr.state==='recording'&&v!=='grabando'){rec.descartar=true;rec.mr.stop()}vista=v;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ficha'&&b.dataset.v==='preguntas')));
   ({preguntas:vPreguntas,ficha:vFicha,vocab:vVocab,tarjetas:vTarjetas,mapa:vMapa,simulacro:vSimulacro,ayuda:vAyuda,grabando:vGrabando,escucha:vEscucha,rondas:vRondas})[v](arg);window.scrollTo(0,0);}
 // ---------- Preguntas
 function vPreguntas(){const n=D.q.length,ok=D.q.filter(q=>estado(q.n)==='ok').length;
@@ -386,15 +399,16 @@ function sortear(){const P=sim.mod==='C'?3:4;const usadas=new Set(sim.el);const 
   for(let i=0;i<P;i++){const bl=orden[i%orden.length];let pool=D.q.filter(q=>q.b===bl&&!usadas.has(q.n)).map(q=>q.n);if(!pool.length)pool=D.q.filter(q=>!usadas.has(q.n)).map(q=>q.n);
     const n=barajar(pool)[0];usadas.add(n);sim.sort.push(n)}}
 function vSimulacro(){const nel=sim.mod==='C'?1:2;
-  let h=`<h2>Simulacro</h2><p class="muted">Reproduce la mecánica de la prueba: se elige${nel>1?'n':''} ${nel} pregunta${nel>1?'s':''}, se sortean ${sim.mod==='C'?3:4} entre las restantes y se descarta una de las sorteadas. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p>
-  <div class="chips"><button class="chip ${sim.mod==='C'?'on':''}" data-sm="C">Evaluación continua</button><button class="chip ${sim.mod==='EU'?'on':''}" data-sm="EU">Evaluación única final</button></div>
+  let h=EXAMEN?`<h2>Elección y sorteo de preguntas</h2><p class="muted">Se elige${nel>1?'n':''} ${nel} pregunta${nel>1?'s':''}, se sortean ${sim.mod==='C'?3:4} entre las restantes y se descarta una de las sorteadas.</p>`:`<h2>Simulacro</h2><p class="muted">Reproduce la mecánica de la prueba: se elige${nel>1?'n':''} ${nel} pregunta${nel>1?'s':''}, se sortean ${sim.mod==='C'?3:4} entre las restantes y se descarta una de las sorteadas. <a href="#" data-ayuda="pestanas">Cómo se usa</a>.</p>`;
+  h+=`<div class="chips"><button class="chip ${sim.mod==='C'?'on':''}" data-sm="C">Evaluación continua</button><button class="chip ${sim.mod==='EU'?'on':''}" data-sm="EU">Evaluación única final</button></div>
   <h3>1. Pregunta${nel>1?'s':''} elegida${nel>1?'s':''}</h3>`;
-  for(let i=0;i<nel;i++)h+=`<select class="f" data-se="${i}" style="margin:4px 0"><option value="">— Elegir —</option>${D.q.map(q=>`<option value="${q.n}" ${sim.el[i]==q.n?'selected':''} ${sim.el.includes(q.n)&&sim.el[i]!=q.n?'disabled':''}>${q.n}. ${esc(q.q.slice(0,70))}${q.q.length>70?'…':''}</option>`).join('')}</select>`;
+  for(let i=0;i<nel;i++)h+=`<select class="f" data-se="${i}" style="margin:4px 0"><option value="">— Elegir —</option>${D.q.map(q=>`<option value="${q.n}" ${sim.el[i]==q.n?'selected':''} ${sim.el.includes(q.n)&&sim.el[i]!=q.n?'disabled':''}>${q.n}. ${esc(q.q.slice(0,EXAMEN?110:70))}${q.q.length>(EXAMEN?110:70)?'…':''}</option>`).join('')}</select>`;
   const listo=sim.el.filter(Boolean).length===nel;
-  h+=`<div class="row" style="margin:10px 0"><button class="btn" data-sim="sortear" ${listo?'':'disabled'}>Sortear</button>${sim.sort.length?'<button class="btn sec" data-sim="reset">Empezar de nuevo</button>':''}</div>`;
-  if(sim.sort.length){h+=`<h3>2. Preguntas sorteadas</h3><p class="muted">Tocar «Descartar» en una de ellas.</p>`+sim.sort.map(n=>`<div class="card sorteada ${sim.desc===n?'desc':''}"><div class="row" style="justify-content:space-between"><b>Pregunta ${n}</b><button class="chip ${sim.desc===n?'on':''}" data-sd="${n}">${sim.desc===n?'Descartada':'Descartar'}</button></div><p style="margin:6px 0">${esc(D.q[n-1].q)}</p></div>`).join('');
+  h+=`<div class="row" style="margin:10px 0"><button class="btn" data-sim="sortear" ${listo?'':'disabled'}>Sortear</button>${sim.sort.length?`<button class="btn sec" data-sim="reset">${EXAMEN?'Siguiente estudiante':'Empezar de nuevo'}</button>`:''}</div>`;
+  if(sim.sort.length){h+=`<h3>2. Preguntas sorteadas</h3><p class="muted">${EXAMEN?'Indique cuál descarta.':'Tocar «Descartar» en una de ellas.'}</p>`+sim.sort.map(n=>`<div class="card sorteada ${sim.desc===n?'desc':''}"><div class="row" style="justify-content:space-between"><b>Pregunta ${n}</b><button class="chip ${sim.desc===n?'on':''}" data-sd="${n}">${sim.desc===n?'Descartada':'Descartar'}</button></div><p style="margin:6px 0">${esc(D.q[n-1].q)}</p></div>`).join('');
     if(sim.desc){const resp=[...sim.el.filter(Boolean),...sim.sort.filter(n=>n!==sim.desc)];
-      h+=`<h3>3. Preguntas que se responden (${resp.length})</h3><p class="muted">Se recomienda grabar cada respuesta desde su ficha, como en la prueba, y después escucharla y valorarla.</p>`+resp.map(qlink).join('')}}
+      h+=EXAMEN?`<h3>3. Preguntas que se responden (${resp.length})</h3>`+resp.map(n=>`<div class="card resp"><b>Pregunta ${n}</b><p style="margin:6px 0">${esc(D.q[n-1].q)}</p></div>`).join('')
+        :`<h3>3. Preguntas que se responden (${resp.length})</h3><p class="muted">Se recomienda grabar cada respuesta desde su ficha, como en la prueba, y después escucharla y valorarla.</p>`+resp.map(qlink).join('')}}
   $('#main').innerHTML=h+pie();}
 function pie(){return `<footer>Herramienta de autoevaluación basada en los <a href="index.html" target="_blank" rel="noopener">apuntes de la asignatura</a>. © 2026 Carlos Castro-Castro · Departamento de Información y Documentación · Universidad de Granada · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.<br>Programada con asistencia de IA generativa según el diseño del profesor; no usa IA mientras funciona (<a href="${WEB}ia.html" target="_blank" rel="noopener">declaración de uso de IA</a>). El progreso y las grabaciones se guardan solo en este dispositivo.</footer>`}
 // ---------- Eventos
@@ -426,7 +440,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.c){const n=+$('#main').dataset.n;const c=S.chk[A+n]=S.chk[A+n]||{};c[t.dataset.c]=t.checked;save()}
   if(t.dataset.se!==undefined){sim.el[+t.dataset.se]=+t.value||0;sim.sort=[];sim.desc=null;vSimulacro()}
 });
-setAsig(S.asig);if(!S.visto){S.visto=1;save();ir('ayuda')}else ir('preguntas');
+setAsig(S.asig);if(EXAMEN){document.body.classList.add('examen');document.title='Examen oral de teoría · elección y sorteo';$('header h1').textContent='Examen oral de teoría';ir('simulacro')}
+else if(!S.visto){S.visto=1;save();ir('ayuda')}else ir('preguntas');
 </script>
 </body>
 </html>
