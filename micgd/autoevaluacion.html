@@ -100,7 +100,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS='repasoOral2627_MICGD';
 let S;try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){S={}}
-S.asig='MICGD';S.est=S.est||{};S.chk=S.chk||{};S.hecha=S.hecha||{};
+S.asig='MICGD';S.est=S.est||{};S.chk=S.chk||{};S.hecha=S.hecha||{};S.rd=S.rd||{};S.rinfo=S.rinfo||{};
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 let A,D;
 function setAsig(a){A=a;D=DATA[a];S.asig=a;save();prep();}
@@ -127,21 +127,22 @@ function qnum(n){const e=estado(n);return `<span class="qn ${e}">${n}</span>`}
 function qlink(n){const q=D.q[n-1];return `<button class="qitem" data-q="${n}">${qnum(n)}<span>${esc(q.q)}</span></button>`}
 let vista='preguntas';
 function ir(v,arg){if(rec.mr&&rec.mr.state==='recording'&&v!=='grabando'){rec.descartar=true;rec.mr.stop()}vista=v;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ficha'&&b.dataset.v==='preguntas')));
-  ({preguntas:vPreguntas,ficha:vFicha,vocab:vVocab,tarjetas:vTarjetas,mapa:vMapa,simulacro:vSimulacro,ayuda:vAyuda,grabando:vGrabando,escucha:vEscucha})[v](arg);window.scrollTo(0,0);}
+  ({preguntas:vPreguntas,ficha:vFicha,vocab:vVocab,tarjetas:vTarjetas,mapa:vMapa,simulacro:vSimulacro,ayuda:vAyuda,grabando:vGrabando,escucha:vEscucha,rondas:vRondas})[v](arg);window.scrollTo(0,0);}
 // ---------- Preguntas
 function vPreguntas(){const n=D.q.length,ok=D.q.filter(q=>estado(q.n)==='ok').length;
-  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>Progreso</b><span class="muted">${ok} de ${n} preguntas grabadas a ciegas</span></div><div class="bar" style="margin-top:8px"><i style="width:${ok/n*100}%"></i></div>
-  <p class="muted" style="margin:8px 0 0">Se elige una pregunta, se graba la respuesta sin mirar nada y después se escucha y se valora. <a href="#" data-ayuda="1">Cómo funciona</a>.</p></div>`;
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>Progreso${ronda()>1?' · ronda '+ronda():''}</b><span class="muted">${ok} de ${n} preguntas grabadas a ciegas</span></div><div class="bar" style="margin-top:8px"><i style="width:${ok/n*100}%"></i></div>
+  <p class="muted" style="margin:8px 0 0">Se elige una pregunta, se graba la respuesta sin mirar nada y después se escucha y se valora. <a href="#" data-ayuda="1">Cómo funciona</a>.</p>
+  <button class="btn sec" data-ir="rondas" style="margin-top:10px;width:100%">Rondas y copia de seguridad</button></div>`;
   for(const [k,t] of Object.entries(D.bloques)){h+=`<div class="tema">${esc(t)}</div>`+D.q.filter(q=>q.b===k).map(q=>qlink(q.n)).join('')}
   $('#main').innerHTML=h+pie();}
 // ---------- Ficha
-function vFicha(n){listar(n).then(L=>fichaL(n,L)).catch(()=>fichaL(n,[]))}
-function fichaL(n,L){const q=D.q[n-1],i=n-1;
+function vFicha(n){listarTodas(n).then(T=>fichaL(n,T.filter(r=>rnd(r)===ronda()),T.filter(r=>rnd(r)!==ronda()))).catch(()=>fichaL(n,[],[]))}
+function fichaL(n,L,P){P=P||[];const q=D.q[n-1],i=n-1;
   const cab=`<div class="pager"><button class="btn sec" data-ir="preguntas">← Lista</button><span class="row"><button class="btn sec" data-q="${n>1?n-1:D.q.length}">‹</button><button class="btn sec" data-q="${n<D.q.length?n+1:1}">›</button></span></div>`;
   if(!S.hecha[A+n]){
     $('#main').innerHTML=cab+`<div class="card"><div class="muted">Pregunta ${n} · ${esc(D.bloques[q.b])}</div><div class="enun">${esc(q.q)}</div></div>
     <div class="card"><b>Primera vez: a ciegas</b><p style="margin:6px 0">Se responde en voz alta, como en el examen, sin mirar los apuntes ni ninguna otra ayuda. Como referencia, unos 3 minutos. Al terminar se escucha la grabación y se valora; entonces se abre la ficha de la pregunta con lo que la respuesta debería contener.</p>
-    <button class="btn grande" data-grabar="${n}">🎙 Grabar a ciegas</button><p class="muted" id="micerr"></p></div>`+pie();
+    <button class="btn grande" data-grabar="${n}">🎙 Grabar a ciegas</button><p class="muted" id="micerr"></p>${P.length?`<p class="muted" style="margin:8px 0 0">Hay ${P.length} grabaci${P.length>1?'ones':'ón'} de esta pregunta en rondas anteriores. Se podrán escuchar después de grabar la de esta ronda.</p>`:''}</div>`+pie();
     $('#main').dataset.n=n;return}
   const con=q.refs.filter(r=>['concepto','clave','error'].includes(D.boxes[r].tipo)),eje=q.refs.filter(r=>['caso','dato'].includes(D.boxes[r].tipo));
   const voc=D.vocab.filter(v=>v.qs.includes(n)&&!v.box);
@@ -150,6 +151,8 @@ function fichaL(n,L){const q=D.q[n-1],i=n-1;
   <div class="card"><div class="muted">Pregunta ${n} · ${esc(D.bloques[q.b])}</div><div class="enun">${esc(q.q)}</div>
   <div class="muted">Unidades de los apuntes: ${D.qUnits[i].map(u=>`<a href="${WEB}${A.toLowerCase()}/u${String(u).padStart(2,'0')}.html" target="_blank" rel="noopener">${u}</a>`).join(', ')}</div></div>`;
   h+=`<h3>Grabaciones</h3><div class="card">${tablaGrab(n,L)}<button class="btn" data-grabar="${n}" style="margin-top:10px">🎙 Grabar de nuevo (repaso)</button><p class="muted" id="micerr"></p></div>`;
+  if(P.length){const rs=[...new Set(P.map(rnd))].sort((a,b)=>b-a);
+    h+=`<details class="box"><summary><span>Rondas anteriores (${P.length} grabaci${P.length>1?'ones':'ón'})</span></summary><div class="bx">`+rs.map(x=>`<p style="margin:8px 0 4px"><b>Ronda ${x}</b></p>`+tablaGrab(n,P.filter(r=>rnd(r)===x),true)).join('')+`</div></details>`}
   if(q.tips.length)h+=`<div class="tip"><b>Cómo plantearla:</b> ${q.tips.map(esc).join(' ')}</div>`;
   h+=`<div class="tip"><b>Estructura recomendada:</b> 1) el concepto bien explicado; 2) un caso del curso o un ejemplo propio; 3) una postura personal razonada.</div>`;
   if(con.length)h+=`<h3>Conceptos e ideas clave</h3>`+con.map(r=>boxHTML(r)).join('');
@@ -171,7 +174,11 @@ function dbo(){return _db?Promise.resolve(_db):new Promise((res,rej)=>{const r=i
 function idb(modo,fn){return dbo().then(db=>new Promise((res,rej)=>{const t=db.transaction('grab',modo);const r=fn(t.objectStore('grab'));
   t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
 const qk=n=>A+'-'+n;
-function listar(n){return idb('readonly',st=>st.index('q').getAll(qk(n))).then(L=>(L||[]).sort((a,b)=>a.id-b.id))}
+const rnd=r=>r.ronda||1;
+const ronda=()=>S.rd[A]||1;
+function listarTodas(n){return idb('readonly',st=>st.index('q').getAll(qk(n))).then(L=>(L||[]).sort((a,b)=>a.id-b.id))}
+function listar(n){return listarTodas(n).then(L=>L.filter(r=>rnd(r)===ronda()))}
+function todas(){return idb('readonly',st=>st.getAll()).then(L=>(L||[]).filter(r=>r.asig===A).sort((a,b)=>a.fecha-b.fecha))}
 const leer=id=>idb('readonly',st=>st.get(id));
 const poner=r=>idb('readwrite',st=>st.put(r));
 const quitar=id=>idb('readwrite',st=>st.delete(id));
@@ -179,11 +186,11 @@ async function retener(n){const L=await listar(n);const rep=L.filter(r=>!r.ciega
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const fecha=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
 function nivel(r,c){const v=(r.ev||{})[c];const t=NIV.find(x=>x[0]===v);return `<span class="nv ${v||''}" title="${t?t[1]:'Sin valorar'}">${t?t[1].split(' ').map(w=>w[0]).join('').toUpperCase():'–'}</span>`}
-function tablaGrab(n,L){if(!L.length)return '<p class="muted">No hay grabaciones guardadas en este dispositivo.</p>';
+function tablaGrab(n,L,arch){if(!L.length)return '<p class="muted">No hay grabaciones guardadas en este dispositivo.</p>';
   return `<table class="prog"><tr><th>Grabación</th><th>Duración</th><th title="Concepto">Con.</th><th title="Caso o ejemplo">Caso</th><th title="Madurez">Mad.</th><th title="Expresión">Exp.</th><th></th></tr>`+
   L.map(r=>`<tr><td><b>${r.ciega?'A ciegas':'Repaso'}</b><br><span class="muted">${fecha(r.fecha)}</span></td><td>${mmss(r.dur)}</td>${CRIT.map(c=>`<td>${nivel(r,c[0])}</td>`).join('')}
-   <td><span class="row" style="gap:4px;justify-content:flex-end"><button class="mini" data-oir="${r.id}" title="Escuchar">▶</button><button class="mini" data-bajar="${r.id}" title="Descargar">⬇</button><button class="mini" data-borrar="${r.id}" title="Borrar">🗑</button></span></td></tr>`).join('')+
-  `</table><p class="muted" style="margin:6px 0 0">NA: no alcanza · P: parcial · L: logrado · E: excelente. Se conservan la grabación a ciegas y las tres últimas.</p>`}
+   <td><span class="row" style="gap:4px;justify-content:flex-end"><button class="mini" data-oir="${r.id}" title="Escuchar">▶</button><button class="mini" data-bajar="${r.id}" title="Descargar">⬇</button>${arch?'':`<button class="mini" data-borrar="${r.id}" title="Borrar">🗑</button>`}</span></td></tr>`).join('')+
+  `</table>`+(arch?'':`<p class="muted" style="margin:6px 0 0">NA: no alcanza · P: parcial · L: logrado · E: excelente. En cada ronda se conservan la grabación a ciegas y las tres últimas.</p>`)}
 let rec={mr:null,h:null};
 async function grabar(n){const err=m=>{const e=$('#micerr');if(e)e.textContent=m};
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return err('Este navegador no permite grabar audio. Se recomienda una versión reciente de Chrome, Firefox, Edge o Safari.');
@@ -196,7 +203,7 @@ async function grabar(n){const err=m=>{const e=$('#micerr');if(e)e.textContent=m
   mr.onstop=async()=>{clearInterval(rec.h);stream.getTracks().forEach(t=>t.stop());const dur=(Date.now()-rec.t0)/1000;
     if(rec.descartar)return;
     const ciega=!S.hecha[A+n];const blob=new Blob(trozos,{type:mr.mimeType||mime||'audio/webm'});
-    try{const id=await idb('readwrite',st=>st.add({q:qk(n),asig:A,n,ciega,fecha:Date.now(),dur,blob,ev:{}}));
+    try{const id=await idb('readwrite',st=>st.add({q:qk(n),asig:A,n,ciega,ronda:ronda(),fecha:Date.now(),dur,blob,ev:{}}));
       if(ciega){S.hecha[A+n]=1;save()}await retener(n);ir('escucha',{n,id})}
     catch(e){$('#main').innerHTML=`<div class="aviso">No se ha podido guardar la grabación en este dispositivo (puede faltar espacio o estar en modo privado).</div><button class="btn" data-q="${n}">Volver a la pregunta</button>`}};
   mr.start(1000);ir('grabando',n)}
@@ -214,7 +221,7 @@ async function vEscucha(a){const r=await leer(a.id);if(!r)return ir('ficha',a.n)
   const url=URL.createObjectURL(r.blob);const larga=r.dur>=REF;
   const con=q.refs.filter(x=>['concepto','clave','error'].includes(D.boxes[x].tipo)),eje=q.refs.filter(x=>['caso','dato'].includes(D.boxes[x].tipo));
   $('#main').innerHTML=`<div class="pager"><button class="btn sec" data-q="${n}">← Ficha de la pregunta</button></div>
-  <div class="card"><div class="muted">Pregunta ${n} · ${r.ciega?'grabación a ciegas':'grabación de repaso'} · ${fecha(r.fecha)}</div><div class="enun">${esc(q.q)}</div>
+  <div class="card"><div class="muted">Pregunta ${n} · ${r.ciega?'grabación a ciegas':'grabación de repaso'}${ronda()>1||rnd(r)>1?' · ronda '+rnd(r):''} · ${fecha(r.fecha)}</div><div class="enun">${esc(q.q)}</div>
   <p style="margin:4px 0"><b>Tiempo empleado: ${mmss(r.dur)}</b> <span class="muted">(referencia: unos 3 minutos${larga?'; se ha superado':''})</span></p>
   <audio controls preload="metadata" src="${url}" id="audio"></audio></div>
   <div id="guia">${completa(r)?'':'<div class="aviso">Al empezar a escuchar la grabación aparecen lo que la respuesta debería contener y la autoevaluación.</div>'}</div>`;
@@ -240,6 +247,66 @@ async function vEscucha(a){const r=await leer(a.id);if(!r)return ir('ficha',a.n)
 async function bajar(id){const r=await leer(id);if(!r)return;const ext=/mp4/.test(r.blob.type)?'m4a':/ogg/.test(r.blob.type)?'ogg':'webm';
   const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=`${r.asig}_pregunta${r.n}_${r.ciega?'a-ciegas':'repaso'}_${new Date(r.fecha).toISOString().slice(0,16).replace(/[T:]/g,'-')}.${ext}`;
   document.body.appendChild(a);a.click();a.remove()}
+// ---------- Rondas y copia de seguridad
+let rmsg='',rpaso='';
+const MB=b=>(b/1048576).toFixed(b<1048576?2:1).replace('.',',')+' MB';
+const hoy=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}`};
+async function vRondas(){const T=await todas().catch(()=>[]);const cur=ronda();
+  const rs=[...new Set([...T.map(rnd),cur])].sort((a,b)=>b-a);const peso=T.reduce((s,r)=>s+(r.blob?r.blob.size:0),0);
+  const fila=x=>{const G=T.filter(r=>rnd(r)===x),qs=new Set(G.map(r=>r.n)).size,inf=S.rinfo[A+x]||{};
+    return `<tr><td><b>Ronda ${x}</b>${x===cur?' <span class="muted">(actual)</span>':''}<br><span class="muted">${inf.ini?'desde '+fecha(inf.ini):''}${inf.fin?' hasta '+fecha(inf.fin):''}</span></td><td>${qs} preg.</td><td>${G.length} grab.</td>
+    <td>${x===cur?'':`<button class="mini" data-rdel="${x}">${rpaso==='del'+x?'¿Borrar?':'🗑'}</button>`}</td></tr>`};
+  $('#main').innerHTML=`<h2>Rondas y copia de seguridad</h2>
+  <p class="muted">Las grabaciones se guardan solo en este dispositivo (ahora ocupan ${MB(peso)}). Una copia de seguridad las conserva aunque se borren los datos del navegador o se cambie de teléfono. <a href="#" data-ayuda="rondas">Cómo se usa</a>.</p>
+  ${rmsg?`<div class="aviso">${rmsg}</div>`:''}
+  <div class="card"><table class="prog">${rs.map(fila).join('')}</table></div>
+  <h3>Copia de seguridad</h3>
+  <div class="card"><p style="margin:0 0 8px">Descarga un único archivo con todas las grabaciones de todas las rondas y sus valoraciones. Se guarda en el dispositivo; no se envía a ningún sitio.</p>
+  <button class="btn" data-rd="copia">⬇ Guardar copia</button>
+  <p style="margin:14px 0 8px">Para recuperar una copia guardada en este u otro dispositivo:</p>
+  <label class="btn sec" style="display:inline-block">⬆ Recuperar copia<input type="file" id="fcopia" accept=".json,application/json" style="display:none"></label></div>
+  <h3>Empezar una ronda nueva</h3>
+  <div class="card"><p style="margin:0 0 8px">Todas las preguntas vuelven a estar a ciegas. Las grabaciones de la ronda ${cur} no se borran: quedan en cada ficha, en «Rondas anteriores», para comparar. Antes se descarga una copia de seguridad.</p>
+  <button class="btn ${rpaso==='nueva'?'rojo':''}" data-rd="nueva" ${T.some(r=>rnd(r)===cur)?'':'disabled'}>${rpaso==='nueva'?'Confirmar: empezar la ronda '+(cur+1):'Guardar copia y empezar la ronda '+(cur+1)}</button>
+  ${T.some(r=>rnd(r)===cur)?'':'<p class="muted" style="margin:6px 0 0">La ronda actual aún no tiene grabaciones.</p>'}</div>
+  <h3>Borrar todo</h3>
+  <div class="card"><p style="margin:0 0 8px">Borra todas las grabaciones y valoraciones de este dispositivo y deja la herramienta como nueva. Antes se descarga una copia de seguridad.</p>
+  <button class="btn ${rpaso==='todo'?'rojo':'sec'}" data-rd="todo" ${T.length?'':'disabled'}>${rpaso==='todo'?'Confirmar: borrar todo':'Guardar copia y borrar todo'}</button></div>`+pie();
+  rmsg='';
+  $('#fcopia').onchange=e=>{const f=e.target.files[0];if(f)recuperar(f)};}
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>rej(f.error);f.readAsDataURL(blob)});
+async function hacerCopia(){const T=await todas();const grab=[];
+  for(const r of T)grab.push({n:r.n,ciega:r.ciega,ronda:rnd(r),fecha:r.fecha,dur:r.dur,ev:r.ev||{},audio:await b64(r.blob)});
+  const rinfo={};Object.keys(S.rinfo).filter(k=>k.startsWith(A)&&/^\d+$/.test(k.slice(A.length))).forEach(k=>rinfo[k.slice(A.length)]=S.rinfo[k]);
+  const doc={app:'autoevalOral2627',version:1,asig:A,creada:Date.now(),ronda:ronda(),rinfo,grab};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
+  a.download=`autoevaluacion_${A}_copia_${hoy()}.json`;document.body.appendChild(a);a.click();a.remove();return grab.length}
+async function recuperar(f){let d;try{d=JSON.parse(await f.text())}catch(e){rmsg='El archivo no es una copia de seguridad de esta herramienta.';return vRondas()}
+  if(!d||d.app!=='autoevalOral2627'||!Array.isArray(d.grab)){rmsg='El archivo no es una copia de seguridad de esta herramienta.';return vRondas()}
+  if(d.asig!==A){rmsg=`Esta copia es de la otra asignatura (${esc(d.asig)}). Debe recuperarse en su herramienta de autoevaluación.`;return vRondas()}
+  const T=await todas();const ya=new Set(T.map(r=>r.n+'|'+r.fecha));let nuevas=0,rep=0;
+  try{for(const g of d.grab){if(ya.has(g.n+'|'+g.fecha)){rep++;continue}
+    const blob=await (await fetch(g.audio)).blob();
+    await idb('readwrite',st=>st.add({q:qk(g.n),asig:A,n:g.n,ciega:!!g.ciega,ronda:g.ronda||1,fecha:g.fecha,dur:g.dur,blob,ev:g.ev||{}}));nuevas++}}
+  catch(e){rmsg='No se ha podido recuperar toda la copia (puede faltar espacio en el dispositivo). Recuperadas: '+nuevas+'.';return vRondas()}
+  for(const [k,v] of Object.entries(d.rinfo||{})){const o=S.rinfo[A+k]||{};S.rinfo[A+k]={ini:Math.min(o.ini||v.ini||Date.now(),v.ini||o.ini||Date.now()),fin:o.fin||v.fin}}
+  S.rd[A]=Math.max(ronda(),d.ronda||1);
+  const T2=await todas();T2.filter(r=>rnd(r)===ronda()).forEach(r=>S.hecha[A+r.n]=1);save();
+  rmsg=`Copia recuperada: ${nuevas} grabaci${nuevas===1?'ón':'ones'} nueva${nuevas===1?'':'s'}${rep?` (${rep} ya estaba${rep===1?'':'n'} en este dispositivo)`:''}.`;vRondas()}
+function limpiarHecha(){Object.keys(S.hecha).filter(k=>k.startsWith(A)&&/^\d+$/.test(k.slice(A.length))).forEach(k=>delete S.hecha[k])}
+async function accionRonda(a){
+  if(a==='copia'){try{const k=await hacerCopia();rmsg=`Copia descargada con ${k} grabaci${k===1?'ón':'ones'}. Compruebe que el archivo se ha guardado (en el iPhone, en la app Archivos).`}catch(e){rmsg='No se ha podido crear la copia.'}rpaso='';return vRondas()}
+  if(a==='nueva'||a==='todo'){
+    if(rpaso!==a){try{await hacerCopia()}catch(e){rmsg='No se ha podido crear la copia; no se ha cambiado nada.';rpaso='';return vRondas()}
+      rpaso=a;rmsg='Se ha descargado una copia de seguridad. Compruebe que se ha guardado y pulse de nuevo para confirmar.';return vRondas()}
+    rpaso='';const cur=ronda(),now=Date.now();
+    if(a==='nueva'){S.rinfo[A+cur]=Object.assign({ini:now},S.rinfo[A+cur],{fin:now});S.rd[A]=cur+1;S.rinfo[A+(cur+1)]={ini:now};limpiarHecha();save();
+      rmsg=`Empieza la ronda ${cur+1}: todas las preguntas vuelven a estar a ciegas. Las grabaciones anteriores están en cada ficha, en «Rondas anteriores».`}
+    else{const T=await todas();for(const r of T)await quitar(r.id);S.rd[A]=1;Object.keys(S.rinfo).filter(k=>k.startsWith(A)).forEach(k=>delete S.rinfo[k]);limpiarHecha();save();
+      rmsg='Se han borrado todas las grabaciones de este dispositivo. La herramienta queda como nueva.'}
+    return vRondas()}}
+async function borrarRonda(x){if(rpaso!=='del'+x){rpaso='del'+x;return vRondas()}
+  rpaso='';const T=await todas();for(const r of T.filter(r=>rnd(r)===x))await quitar(r.id);delete S.rinfo[A+x];save();rmsg=`Se han borrado las grabaciones de la ronda ${x}.`;vRondas()}
 function vAyuda(){$('#main').innerHTML=`<h2>Cómo funciona la autoevaluación</h2>
 <p>El examen es oral: se responde hablando, sin papeles. Esta herramienta sirve para ensayarlo así: se graba la respuesta, se escucha y se valora con los mismos criterios con que se califica la prueba.</p>
 <h3>1. La primera vez, a ciegas</h3>
@@ -266,8 +333,14 @@ function vAyuda(){$('#main').innerHTML=`<h2>Cómo funciona la autoevaluación</h
 <p><b>Relaciones.</b> Muestra cada unidad de los apuntes con sus conceptos y casos, y las preguntas que se apoyan en ella. Al final están los <i>conceptos puente</i>: los que sirven para responder a varias preguntas. Conocerlos permite relacionar unas ideas con otras y defender una postura con más fundamento, que es lo que pide el criterio «¿He relacionado ideas y defendido una postura?». Es la pestaña que mejor muestra la asignatura como un conjunto, y no como una lista de temas.</p>
 <p><b>Simulacro.</b> Reproduce la mecánica del examen. Primero se elige una pregunta (dos en la evaluación única final). Después se sortean las demás entre las restantes y se descarta una de las sorteadas. Las preguntas que resultan se pueden grabar una tras otra desde su ficha, como en la prueba. Conviene hacerlo al final de la preparación, cuando ya se han trabajado las preguntas por separado.</p>
 <p><b>Un orden posible.</b> Leer los apuntes. Fijar los términos y los casos con Vocabulario y Tarjetas. Ver con Relaciones cómo se conectan. Grabar cada pregunta a ciegas, escucharse y valorarse. Volver a las pestañas para cubrir lo que haya faltado. Grabar de nuevo. Terminar con varios simulacros.</p>
+<h3 id="rondas">6. Rondas y copia de seguridad</h3>
+<p>Desde la lista de preguntas, el botón «Rondas y copia de seguridad» permite tres cosas.</p>
+<p><b>Empezar una ronda nueva.</b> Todas las preguntas vuelven a estar a ciegas, como el primer día. Sirve para comprobar, por ejemplo una semana después, si lo aprendido sigue ahí. Las grabaciones de las rondas anteriores no se borran: se pueden escuchar en la ficha de cada pregunta, en «Rondas anteriores», después de grabar la de la ronda nueva. Así se compara la primera respuesta a ciegas con la segunda.</p>
+<p><b>Guardar una copia de seguridad.</b> Descarga un único archivo con todas las grabaciones y sus valoraciones. Conviene guardar una copia de vez en cuando y siempre antes de cambiar de teléfono. Antes de empezar una ronda nueva o de borrarlo todo, la herramienta descarga una copia automáticamente.</p>
+<p><b>Recuperar una copia.</b> Se carga un archivo de copia y vuelven sus grabaciones, en este dispositivo o en otro. Las que ya estaban no se duplican.</p>
+<p>También se puede borrar una ronda anterior para liberar espacio, o borrarlo todo y dejar la herramienta como nueva.</p>
 <h3>Las grabaciones no salen de este dispositivo</h3>
-<p>Se guardan solo en este navegador. No se envían a ningún servidor y el profesor no las ve. El micrófono solo se usa mientras se graba; la primera vez el navegador pedirá permiso. Si se borran los datos del navegador o se cambia de dispositivo, las grabaciones se pierden; cada una se puede descargar para conservarla.</p>
+<p>Se guardan solo en este navegador. No se envían a ningún servidor y el profesor no las ve. El micrófono solo se usa mientras se graba; la primera vez el navegador pedirá permiso. Si se borran los datos del navegador o se cambia de dispositivo, las grabaciones se pierden. En el iPhone, Safari puede borrar los datos de una página que no se abre durante varios días; añadir la herramienta a la pantalla de inicio lo hace menos probable. Por eso conviene guardar de vez en cuando una copia de seguridad.</p>
 <button class="btn grande" data-ir="preguntas">Empezar</button>`+pie()}
 // ---------- Vocabulario
 let filtro='';
@@ -334,8 +407,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,#flash,[d
   if(t.dataset.bajar)return bajar(+t.dataset.bajar);
   if(t.dataset.borrar){if(t.dataset.seguro){quitar(+t.dataset.borrar).then(()=>vFicha(+$('#main').dataset.n))}else{t.dataset.seguro=1;t.textContent='¿Borrar?';setTimeout(()=>{if(t.isConnected){delete t.dataset.seguro;t.textContent='🗑'}},4000)}return}
   if(t.dataset.ev)return;
+  if(t.dataset.rd)return accionRonda(t.dataset.rd);
+  if(t.dataset.rdel)return borrarRonda(+t.dataset.rdel);
   if(t.dataset.v)return ir(t.dataset.v);
-  if(t.dataset.ir)return ir(t.dataset.ir);
+  if(t.dataset.ir){if(t.dataset.ir==='rondas'){rpaso='';rmsg=''}return ir(t.dataset.ir)}
   if(t.dataset.q)return ir('ficha',+t.dataset.q);
   if(t.dataset.est){const n=+$('#main').dataset.n;S.est[A+n]=estado(n)===t.dataset.est?'':t.dataset.est;save();return vFicha(n)}
   if(t.dataset.tm){tj.modo=t.dataset.tm;return vTarjetas(true)}
